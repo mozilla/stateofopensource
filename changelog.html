@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6B196E081B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-6B196E081B');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Changelog — The State of Open Source AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/changelog.css">
+</head>
+<body>
+<nav>
+  <div class="wrap navin">
+    <a class="brand" href="index.html"><img class="moz-logo nav" src="assets/img/moz-logo.png" alt="Mozilla"><span>State of open source <b>AI</b>.</span></a>
+    <div class="nav-btns">
+      <a class="nav-link" href="index.html#letter">Raffi's Letter</a>
+      <a class="nav-link" href="changelog.html">Changelog</a>
+      <a class="nav-cta" href="state-of-open-source-ai-v1-0-1.pdf" download title="Download the full report (PDF)">Download full report</a>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+  <header class="cl-hero">
+    <div class="cl-kicker">The State of Open Source AI</div>
+    <h1 class="cl-h1">Changelog.</h1>
+    <p class="cl-intro">Open source AI is changing at a rapid pace. We update this report as new developments come to light, and log every change here, newest first. Each entry records what was added, what changed, and what was retired, so you can tell which edition a given number came from. Past editions stay downloadable in the archive at the foot of this page.</p>
+  </header>
+
+  <!-- ======================= v1.0.1 ======================= -->
+  <section class="rel" id="v1-0-1">
+    <div class="rel-head">
+      <span class="rel-v">v1.0.1</span>
+      <span class="rel-date">27 July 2026</span>
+      <span class="rel-tag">The K3 patch</span>
+    </div>
+    <p class="rel-narr">Moonshot shipped a frontier-class open model, API on 16 July and weights on 27 July, between v1.0 and this release.</p>
+    <div class="rel-net">Net change &middot; 9 added &middot; 2 removed &middot; 1 replaced in place</div>
+
+    <div class="grp">
+      <div class="grp-h add">Added</div>
+
+      <div class="grp-sec">Section 01 &middot; The current state</div>
+      <ul>
+        <li><b>A new capability-benchmark suite</b>, replacing the Chatbot Arena framing.
+          <ul>
+            <li><b>"The frontier's top three are closed. The fourth is open."</b> Artificial Analysis Intelligence Index v4.1. Kimi K3 debuts at #4, four points off the closed frontier, ahead of Opus 4.8, GPT-5.6 Terra, Grok 4.5 and Sonnet 5.</li>
+            <li><b>"The intelligence index, priced."</b> Score against price per 1M input tokens. K3 is flagged as the only open model in the leading cluster, with a footnote that Fable 5 and Sol are deployed-system configurations, so the comparison is system against model.</li>
+            <li><b>"Open trails the frontier by 6 ECI points, about one release cycle."</b> Epoch Capabilities Index with 90% confidence intervals, which overlap.</li>
+          </ul>
+        </li>
+        <li><b>"The open frontier and the deployable open frontier split."</b> New serving-footprint view. K3 needs roughly eight nodes and 1.4 TB, Inkling fits one node. Introduces the deployability line.</li>
+        <li><b>K3 availability flag</b> on the token-usage leaderboard. API 16 July, weights 27 July, new subscriptions paused 20 July near capacity, and absent from July's routed-token top 20.</li>
+        <li><b>"The K3 exception"</b> panel on the inference-cost view. List price above the tier median, roughly $0.95 per completed task, about level with GPT-5.6 Sol. The open discount now lives in caching, sparsity and workload shape.</li>
+      </ul>
+
+      <div class="grp-sec">Section 02 &middot; Who's betting on it</div>
+      <ul>
+        <li><b>Thinking Machines Lab</b> added to the venture-funding chart at $2,000M, US.</li>
+        <li><b>Valuation annotations.</b> Moonshot's $31.5B ask, up from $20B in May, and TML at roughly $12B at Inkling's release.</li>
+      </ul>
+
+      <div class="grp-sec">Section 03 &middot; Why it's happening everywhere</div>
+      <ul>
+        <li><b>"Washington cannot un-release a model either."</b> New policy view. Treasury opens the door to sanctions on 21 July, five enforcement tools are under consideration, and the no-chokepoint problem is set out.</li>
+      </ul>
+
+      <div class="grp-sec">Section 04 &middot; The harness is the new frontier</div>
+      <ul>
+        <li><b>"Timeline of the Kimi K3 and Fable distillation claims."</b> Separates the documented, being the February 2026 disclosure of roughly 24,000 fraudulent accounts and more than 16M exchanges, from the alleged Fable-to-K3 extraction, with an analysis of the roughly 18-day reachability window.</li>
+        <li><b>"The similarity signal within Kimi K3."</b> Three independent instruments, each with stated limits: self-identification as Claude 4.5 (Greenblatt / Redwood), 0.72 per-task pass/fail correlation with Fable 5 (Together AI), and 82.7% agentic similarity between Kimi-K2 and Sonnet 4.5 (arXiv).</li>
+        <li><b>"An open model ran the defense."</b> The 16 July OpenAI cyber-eval escape and the Hugging Face breach that followed. Commercial frontier APIs refused the forensic work, so Hugging Face ran forensics on self-hosted GLM 5.2.</li>
+        <li><b>"Two open frontiers, two release cultures."</b> Inkling against K3 on license clarity, weights-to-API order, serving footprint and evidence at launch.</li>
+      </ul>
+    </div>
+
+    <div class="grp">
+      <div class="grp-h chg">Changed</div>
+      <ul>
+        <li><b>Cover.</b> Volume 1.0 becomes 1.0.1.</li>
+        <li><b>"For nineteen days, the newest frontier model went dark."</b> Restructured from prose into an event timeline. Adds the 16 July K3 launch as the closing beat and a new mirror panel on revocable access against irreversible weight release. Sources added.</li>
+        <li><b>"Open proliferation is Chinese industrial policy" becomes "&hellip; is now Chinese foreign policy."</b> Major rewrite covering the WAICO founding with 29 states and a Shanghai headquarters and no major Western democracy, Xi's first WAIC keynote, 5,000 AI-training slots for developing countries, K3 as the July exhibit, and the 46.4% against 35.7% CN/US routed-token split. Closes on the warning that a single-origin open commons stops being a commons.</li>
+        <li><b>"The model is eating the harness."</b> Substantially rewritten. Adds K3 at 88.3 on Terminal-Bench 2.1, half a point behind Sol, inside its own harness. Adds the score-is-a-property-of-the-pair analysis covering harness sensitivity, vendor notes and universality, and a KDA to vLLM prefix-caching flow showing labs competing to define the serving standard.</li>
+        <li><b>Token-usage leaderboard</b> refreshed from June to July 2026. MiMo-V2.5 takes first place at 31.2T, up 115%. The top seven by volume are now all open weight, where it was five. New entrants are Hy3 free, GLM 5.2 up 379%, Nemotron 3 Ultra up 302% and Step 3.7 Flash. Claude Sonnet 4.6 exits the top ten.</li>
+        <li><b>Stack scorecard.</b> Infrastructure standardization moves 3.1 to 3.4 after Moonshot upstreamed KDA prefix caching to vLLM. A footnote on influence over the standard is added, along with a watch item for the next divergent architecture.</li>
+        <li><b>"A 3.3% average hides a jagged frontier" becomes "A jagged frontier: parity, contested, a closed edge."</b> Rebuilt on concrete evidence from LMArena Frontend Code Arena, Terminal-Bench 2.1 and GDPval-AA v2 rather than category labels. Adds a caveat on vendor-run benchmarks.</li>
+        <li><b>Inference-cost view</b> condensed to make room for the K3 panel. Sources updated to add Moonshot and MTS/Substack.</li>
+      </ul>
+    </div>
+
+    <div class="grp">
+      <div class="grp-h rem">Removed</div>
+      <ul>
+        <li><b>"Open source AI in 2026, in four numbers."</b> Summary view dropped, its 3.3-point headline superseded by the AA and ECI framing.</li>
+        <li><b>"The capability gap: 8.04% to 0.5% to 3.3%."</b> The Chatbot Arena trendline retired along with the Arena-based methodology.</li>
+        <li><b>Modular</b> removed from the venture-funding chart, at $380M.</li>
+      </ul>
+    </div>
+
+    <a class="dl" href="state-of-open-source-ai-v1-0-1.pdf" download title="Download v1.0.1 (PDF)">Download this edition <span>&darr;</span></a>
+  </section>
+
+  <!-- ======================= v1.0 ======================= -->
+  <section class="rel" id="v1-0">
+    <div class="rel-head">
+      <span class="rel-v">v1.0</span>
+      <span class="rel-date">14 July 2026</span>
+      <span class="rel-tag muted">Initial release</span>
+    </div>
+    <p class="rel-narr">The first edition. Five sections covering the capability, cost and adoption evidence, the capital map, the sovereignty argument, the harness thesis, and five bets on the layers above the model.</p>
+    <a class="dl" href="state-of-open-source-ai-v1-0.pdf" download title="Download v1.0 (PDF)">Download this edition <span>&darr;</span></a>
+  </section>
+
+  <!-- ======================= archive ======================= -->
+  <section class="arch">
+    <h2 class="arch-h">Archive</h2>
+    <table class="arch-t">
+      <tr><th>Edition</th><th>Date</th><th>Summary</th><th>File</th></tr>
+      <tr>
+        <td class="v">v1.0.1</td>
+        <td class="d">27 Jul 2026</td>
+        <td>The K3 patch. New capability-benchmark suite, the deployability line, the distillation claims, and two new release-culture and policy views.</td>
+        <td><a href="state-of-open-source-ai-v1-0-1.pdf" download title="Download v1.0.1 (PDF)">Download</a></td>
+      </tr>
+      <tr>
+        <td class="v">v1.0</td>
+        <td class="d">14 Jul 2026</td>
+        <td>Initial release. Five sections covering capability and cost evidence, the capital map, sovereignty, the harness thesis and five bets.</td>
+        <td><a href="state-of-open-source-ai-v1-0.pdf" download title="Download v1.0 (PDF)">Download</a></td>
+      </tr>
+    </table>
+  </section>
+
+  <div class="cl-foot">
+    <span>The State of Open Source AI &middot; v1.0.1 &middot; July 2026 &middot; Last updated July 27, 2026</span>
+    <span><a href="index.html">Back to the report</a></span>
+  </div>
+</div>
+</body>
+</html>
