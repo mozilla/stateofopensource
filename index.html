@@ -13,7 +13,7 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The State of Open Source AI — v1.0.1 · July 2026</title>
+<title>The State of Open Source AI — v1.1 · September 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
@@ -28,7 +28,7 @@
       <a class="nav-link" href="#letter" onclick="openLetter(event)">Raffi's Letter</a>
       <a class="nav-link" href="changelog.html">Changelog</a>
       <a class="nav-rss" href="feed.xml" title="Subscribe to the changelog (RSS)" aria-label="Subscribe to the changelog (RSS)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="5.5" cy="18.5" r="1.35" fill="currentColor" stroke="none"/><path d="M5.5 11A7.5 7.5 0 0 1 13 18.5"/><path d="M5.5 5.5A13 13 0 0 1 18.5 18.5"/></svg></a>
-      <a class="nav-cta" href="state-of-open-source-ai-v1-0-1.pdf" download title="Download the full report (PDF)">Download full report</a>
+      <a class="nav-cta" href="state-of-open-source-ai-v1-1.pdf" download title="Download the full report (PDF)">Download full report</a>
     </div>
   </div>
 </nav>
@@ -38,7 +38,7 @@
   <div class="wrap">
     <img class="moz-logo reveal" src="assets/img/moz-logo.png" alt="Mozilla">
     <h1 class="reveal">The state of<br>open source <span class="gtxt">AI</span><span class="dot">.</span></h1>
-    <p class="hero-intro reveal">v1.0.1 &middot; Recurring &middot; July 2026 &middot; <a class="hero-past" href="changelog.html">Past editions here</a></p>
+    <p class="hero-intro reveal">v1.1 &middot; Recurring &middot; September 2026 &middot; <a class="hero-past" href="changelog.html">Past editions here</a></p>
   </div>
 </header>
 
@@ -47,54 +47,64 @@
   <div class="wrap">
     <div class="intro reveal">
       <span class="ilab">An introduction from our CTO</span>
-      <p>The M&#257;ori language Te Reo has no commercial market to speak of, but a broadcaster in New Zealand's far north has been building speech models for it anyway &mdash; and all under a license that keeps the recordings with the communities that originally gave them. Half a world away, in a cellular dead zone in East Africa, farmers point a phone at a cassava leaf and get a diagnosis from a model small enough to live on the handset. Neither project needed permission. And neither could have been rented from a frontier model.</p>
-      <p>The largest companies on earth are now thinking this way. This month, on the Artificial Analysis Intelligence Index, the strongest closed model scored 61. The strongest open model? 57. The open model came in fourth overall, ahead of models from three of the biggest closed labs. At the end of 2025, about a third of all tokens on OpenRouter were being routed to open-weight models; now the seven highest-volume models on the platform all ship open weights.</p>
-      <p>In a surprising recent turn, corporate heavyweights are leaning in an encouragingly unexpected direction: On July 24, Mozilla signed an open letter alongside NVIDIA, Microsoft, Meta, IBM, Dell, Mistral, Hugging Face, the Linux Foundation, and Andreessen Horowitz that argued that open weights are too important to be ignored.</p>
-      <p>We have been here before. Mozilla exists because one company tried to own the front door to the web, and an open community made sure it never could. We bet on open the first time. Open won. Together, we can do it again.</p>
+      <p>Te reo M&#257;ori has no commercial market to speak of. A broadcaster in the far north of New Zealand has been building speech models for it anyway, under a licence written so the recordings stay with the communities that gave them. Farmers in East Africa point a phone at a cassava leaf and get a diagnosis back with no signal at all, from a model small enough to sit on the handset. In Switzerland, a public consortium trained a national model on public supercomputers and released all of it: weights, data, training code. None of them asked permission, and none of them could have rented this. They own it, and that is the whole idea.</p>
+      <p>Read what follows as a map: where open AI is winning, where some numbers surprised even us, and where it is exposed. A case that hides its weak points is an advertisement. In the six weeks since our first draft, a major US lab returned to open weights and Washington debated a ban and declined it. The map moved while we drew it. We have been here before. Mozilla exists because one company tried to own the front door to the web, and an open community made sure it never could. The same play is running again, one layer up. Tell us where you agree or, more importantly, where you think we're wrong.</p>
       <div class="iattr">Raffi Krikorian &middot; Chief Technology Officer, Mozilla</div>
     </div>
-    <div class="letter-actions reveal" style="margin-top:28px"><a class="letter-link" href="#letter" onclick="openLetter(event)">Read Raffi's full letter here <span class="arrow">&rarr;</span></a><a class="letter-link dl" href="state-of-open-source-ai-v1-0-1.pdf" title="Download the full report (PDF)">Download the report here <span class="arrow">&darr;</span></a></div>
+    <div class="letter-actions reveal" style="margin-top:28px"><a class="letter-link" href="#letter" onclick="openLetter(event)">Read Raffi's full letter here <span class="arrow">&rarr;</span></a><a class="letter-link dl" href="state-of-open-source-ai-v1-1.pdf" download title="Download the full report (PDF)">Download the report here <span class="arrow">&darr;</span></a></div>
   </div>
 </section>
 
-<!-- ============ SECTION 01: CURRENT STATE ============ -->
+<!-- ============ SECTION 01: CAPABILITY AND PRICE ============ -->
 <section id="state">
   <div class="wrap">
-    <div class="section-tag reveal"><span class="section-num">01</span><span class="section-label">The current state of open models</span></div>
-    <h2 class="sec reveal">The model layer has commoditized.<br>Value accrues to the harness above it.</h2>
-    <p class="lede reveal">Open weights are where the work happens. A majority of production tokens now route through them, and the seven highest-volume models on OpenRouter are all open weight. Closed models still lead at the frontier, on reasoning and multimodality. However, most production workloads run well below that ceiling. Commodity inputs surrender pricing power. Value moves up to the agentic harness, the layer above the model.</p>
-
-    <div class="termnote reveal"><span class="tn-lab">Terminology note</span><p><b>Open model</b> here means weights you can download, run and modify on hardware you control. That category splits. <b>Open weights</b> means the parameters ship under a permissive license with no training code and no data documentation, which describes most of what this report measures. <b>Open source AI</b>, as OSI defines it, additionally requires the training code and enough information about the data to rebuild the system.</p></div>
+    <div class="section-tag reveal"><span class="section-num">01</span><span class="section-label">Capability and price</span></div>
+    <h2 class="sec reveal">Open models caught up<br>on capability and price.</h2>
+    <p class="lede reveal">The best open model trails the closed leader by three points at 60% of the price, and the gap resets every release cycle.</p>
 
     <div class="panel reveal">
-      <div class="panel-title">The frontier's top three are closed. The fourth is open.</div>
-      <div class="panel-sub">Artificial Analysis Intelligence Index v4.1, a nine-eval composite that includes Terminal-Bench 2.1, Humanity's Last Exam and GPQA Diamond. Kimi K3 ranks fourth, four points off the closed frontier.</div>
-      <div class="legend"><span><i style="background:var(--green)"></i>Open weights</span><span><i style="background:var(--grey-1)"></i>Closed</span></div>
+      <div class="panel-title">"Open weights" does not mean open source</div>
+      <div class="panel-sub">Sixteen notable open releases. None ships the data recipe the OSI definition asks for.</div>
+      <div class="heat-scroll"><table class="fintab licmat" id="licMatrix"></table></div>
+      <div class="legend" style="margin-top:12px"><span><i style="background:var(--green)"></i>Yes</span><span><i style="background:var(--green-1)"></i>Partial / gated</span><span><i style="background:var(--grey-1)"></i>No</span><span>Here, "open" means downloadable weights unless stated otherwise.</span></div>
+      <div class="caption"><b>The OSI definition, ten points:</b> 1. Free redistribution &middot; 2. Source code &middot; 3. Derived works &middot; 4. Integrity of the author's source code &middot; 5. No discrimination against persons or groups &middot; 6. No discrimination against fields of endeavor &middot; 7. Distribution of license &middot; 8. License must not be specific to a product &middot; 9. License must not restrict other software &middot; 10. License must be technology-neutral. Source: Mozilla analysis, Aug 2026.</div>
+    </div>
+
+    <div class="panel reveal">
+      <div class="panel-title">The frontier's top four are closed. The next four are open.</div>
+      <div class="panel-sub">Artificial Analysis Intelligence Index v4.1.1, top ten, 1 September 2026.</div>
+      <div class="legend"><span><i style="background:var(--green)"></i>Open weights</span><span><i style="background:var(--seed)"></i>Weights promised, not shipped</span><span><i style="background:var(--grey-1)"></i>Closed</span></div>
       <div id="aaChart"></div>
-      <div class="opt-stats" style="margin-top:20px">
-        <div class="opt-stat"><b>4 pts</b><span>from the best open model (Kimi K3, 57) to the closed frontier (Claude Opus 5, 61)</span></div>
-        <div class="opt-stat"><b>3 of 11</b><span>top-tier models shipping open weights</span></div>
-      </div>
-      <div class="caption">Source: Artificial Analysis Intelligence Index v4.1, July 2026, top 11 of 586 models shown. Open = downloadable weights.</div>
+      <div class="caption">Source: Artificial Analysis v4.1.1.</div>
     </div>
 
     <div class="panel reveal">
-      <div class="panel-title">3.6 points off the top, at a third of the price</div>
-      <div class="panel-sub">The same index against weighted-average price per 1M input tokens, for the top ten. Kimi K3 is the only open-weight model in the leading cluster, fourth overall and 3.6 points off the top, at about a third of the price.</div>
+      <div class="panel-title">Two points behind Fable 5 at 30% of the price</div>
+      <div class="panel-sub">Index score with list price per 1M tokens, input / output.</div>
       <div id="aaDots"></div>
-      <div class="caption">Source: Artificial Analysis Intelligence Index v4.1 via OpenRouter, July 2026. Price per 1M input plotted where list price is disclosed.</div>
+      <div class="caption">Fable 5 and Sol are scored as deployed systems with fallbacks. Sources: Artificial Analysis; vendor pricing pages, Aug 2026.</div>
     </div>
 
     <div class="panel reveal">
-      <div class="panel-title">Open trails the frontier by 6 ECI points, about one release cycle</div>
-      <div class="panel-sub">Epoch Capabilities Index by release date. The best open model, Kimi K3 at 156, against the closed frontier, GPT-5.6 Sol at 162.</div>
+      <div class="panel-title">Five ECI points, and the gap resets every release cycle</div>
+      <div class="panel-sub">Epoch Capabilities Index, 1 September 2026. Epoch's average gap: 8 points, about four months.</div>
       <div id="eciChart"></div>
-      <div class="caption">Source: Epoch AI, Epoch Capabilities Index (CC-BY), July 2026. Open = downloadable weights. The gap is the point difference at the frontier, and the confidence intervals overlap.</div>
+      <div class="caption">Source: Epoch AI (CC-BY).</div>
+    </div>
+
+    <div class="panel reveal">
+      <div class="panel-title">Closed handles 8-to-12-hour tasks. Open gets there four months later.</div>
+      <div class="opt-stats" style="margin-top:14px">
+        <div class="opt-stat"><b>&asymp;4.4 mo</b><span>measured open&ndash;closed lag (Mozilla fit on METR data); Epoch: 4 months</span></div>
+        <div class="opt-stat"><b>1.74&times;</b><span>the task-length ratio that implies</span></div>
+        <div class="opt-stat"><b>~12 h</b><span>Opus 4.6's 50% horizon</span></div>
+        <div class="opt-stat"><b>3.9 vs 5.5 mo</b><span>doubling time, open vs closed</span></div>
+      </div>
+      <div class="caption">Under eight hours either model does the job; past twelve, neither does. Sources: METR Time Horizon 1.1; Epoch AI; Mozilla computation (simplified reproduction).</div>
     </div>
 
     <div class="panel reveal">
       <div class="panel-title">A jagged frontier: parity, contested, a closed edge</div>
-      <div class="panel-sub">For most workloads open models already clear the bar. The closed frontier earns its premium in a narrow band, namely deep reasoning, long-context reliability and professional-knowledge polish. Match the model to the job and you need the frontier for less than you think.</div>
       <div class="zone3">
         <div class="z-open">
           <div class="zh">Open leads or parity</div>
@@ -115,59 +125,46 @@
           <p class="zn">GDPval-AA v2 measures expert-graded professional knowledge work, where long-context reliability and polish appear.</p>
         </div>
       </div>
-      <div class="caption">Scores use different scales and come mostly from vendor-run tests, so treat them as directional. LMArena uses blind human voting. Sources: LMArena, Artificial Analysis, Moonshot K3 blog.</div>
+      <div class="caption">Mostly vendor-run. Sources: Moonshot; LMArena; Artificial Analysis.</div>
     </div>
 
     <div class="grid2">
       <div class="panel reveal">
-        <div class="panel-title">Inference fell 50&times; in 36 months</div>
-        <div class="panel-sub">Cheapest model at GPT-4-class performance, blended API list price, log scale, against prior platform-shift cost curves at their historical rates. Over the same 36 months the dotcom bandwidth curve delivers 2.6&times; and the PC compute curve 3.4&times;. The frontier price fell 112&times; from GPT-4's $45 launch.</div>
+        <div class="panel-title">Inference fell ~60&times; in 45 months</div>
+        <div class="panel-sub">Cheapest GPT-4-class model, blended list price, log scale.</div>
         <div id="costChart"></div>
-        <div class="caption">Sources: a16z "LLMflation" methodology, Epoch AI LLM inference price trends, Artificial Analysis, Moonshot, MTS/Substack.</div>
+        <div class="caption">First open list-price rise: DeepSeek, 16 Aug, output up 2.3&ndash;4.6&times;. Sources: a16z; Epoch AI; Artificial Analysis; vendor pricing pages.</div>
       </div>
       <div class="panel reveal">
-        <div class="panel-title">Open weights win the tokens</div>
-        <div class="panel-sub">The share of tokens routed on OpenRouter through open-weight models grew from a negligible base to a third by late 2025 to a majority by mid-2026.</div>
-        <div id="shareChart"></div>
-        <div class="caption">Source: OpenRouter 100T-token study (Nov 2024&ndash;Nov 2025) and live leaderboard, with intermediate points interpolated. By request count, closed US providers still lead. The open lead is a token-volume lead, concentrated in coding and agentic workloads.</div>
+        <div class="panel-title">August: the first month an open model led OpenRouter on requests</div>
+        <div class="panel-sub">Weekly text requests, millions. Google held #1 for 51 weeks; DeepSeek took it on 3 August.</div>
+        <div id="reqChart"></div>
+        <div class="caption">Sept 2025 values derived from the reported growth multiples (DeepSeek 12.6&times;, Google 3.0&times;). Routed traffic only. Source: OpenRouter, pulled 1 Sept 2026.</div>
       </div>
     </div>
 
     <div class="panel reveal">
-      <div class="panel-title">Open weights dominate token usage</div>
-      <div class="panel-sub">Each model's share of the top-20 routed token volume on OpenRouter, 1&ndash;27 July 2026. The top seven by volume are all open weight. Anthropic's closed Claude models are the next entrants.</div>
-      <div class="legend"><span><i style="background:var(--green)"></i>Open weights</span><span><i style="background:var(--grey-1)"></i>Closed</span></div>
+      <div class="panel-title">Eight of the top ten models by token volume are open weights</div>
+      <div class="panel-sub">OpenRouter, August 2026. Seven of the eight are Chinese-built.</div>
+      <div class="legend"><span><i style="background:var(--green)"></i>Open weights</span><span><i style="background:var(--seed)"></i>Licence unconfirmed</span><span><i style="background:var(--grey-1)"></i>Closed</span></div>
       <div id="lbChart"></div>
-      <div class="licsplit">
-        <div class="lh">Top 20 tokens, by licence</div>
-        <div class="licbar">
-          <span style="width:72.4%;background:var(--green)">Open, ranks 1&ndash;10 &middot; 72.4%</span>
-          <span style="width:8.7%;background:var(--grey-1)">8.7%</span>
-          <span style="width:18.9%;background:var(--primary)">18.9%</span>
-        </div>
-        <div class="lickeys">
-          <div><i style="background:var(--green)"></i><span><b>72.4%</b> Open, ranks 1&ndash;10</span></div>
-          <div><i style="background:var(--grey-1)"></i><span><b>8.7%</b> Closed, ranks 1&ndash;10</span></div>
-          <div><i style="background:var(--primary)"></i><span><b>18.9%</b> Ranks 11&ndash;20</span></div>
-        </div>
-      </div>
-      <div class="caption">K3 note: the API opened 16 July and the weights on 27 July, so K3 does not appear in July's routed-token top 20. New subscriptions were temporarily paused on 20 July as demand neared capacity. These ten account for 81.1% of top-20 volume, leaving 18.9% across the remaining ten. Shares are of the top 20 only, not of all OpenRouter traffic. Source: OpenRouter LLM Leaderboard, July 2026 (this month), routed traffic only.</div>
+      <div class="caption">Source: OpenRouter Rankings (CC BY 4.0). Stripe agreed to acquire OpenRouter on 19 Aug.</div>
     </div>
 
     <div class="panel reveal">
-      <div class="panel-title">The open frontier and the deployable open frontier split</div>
-      <div class="panel-sub">Minimum serving footprint per model, measured in 8-GPU nodes. Bar length shows nodes to run, and memory is the figure that produces it. Frontier capability is downloadable. Node count decides who can run it.</div>
+      <div class="panel-title">Capable AI runs at every hardware tier</div>
+      <div class="panel-sub">Best index score per serving tier. Ten points off the top on one server; twenty-three on one GPU.</div>
       <div id="nodeChart"></div>
-      <div class="caption">Node counts follow Moonshot's guidance of 64+ accelerators for K3. A single 8-GPU node barely holds K3's weights, so eight nodes reflects serving it rather than only loading it. Inkling's &ge;600 GB straddles the one-node line depending on GPU generation. K3 open weights released 27 July 2026. Sources: Moonshot deployment guidance, TML model card, Hugging Face community, Northflank.</div>
+      <div class="caption">Sources: Artificial Analysis; model cards.</div>
     </div>
 
-    <h2 class="sec reveal" style="margin-top:110px">Open ships easy.<br>Open deploys hard.</h2>
-    <p class="lede reveal">Data from the Mozilla / SlashData 2026 developer survey. Open models lead in adoption. 79% of developers adding AI functionality use them, against 71% for closed, and the two are largely complementary, with half of developers using both. But production is where teams stall. Only 53% of open-model teams reach production versus 63% for closed. The gap traces to operational tooling and trust.</p>
+    <div class="section-tag reveal" style="margin-top:110px"><span class="section-num">02</span><span class="section-label">Ships easy, deploys hard</span></div>
+    <h2 class="sec reveal">Open ships easy.<br>Open deploys hard.</h2>
+    <p class="lede reveal">Open reaches production 12 points less often than closed, and the gap is tooling, not capability. Mozilla / SlashData 2026 developer survey.</p>
 
     <div class="grid2">
       <div class="panel reveal">
-        <div class="panel-title">Open models lead in adoption, and mostly coexist with closed</div>
-        <div class="panel-sub">Share of developers adding AI functionality to their applications who currently use each model type, and how the two overlap.</div>
+        <div class="panel-title">Open leads adoption and coexists with closed</div>
         <div class="adopt-pair"><div class="lbl">Open models</div><div class="fund-bar-wrap"><div class="fund-bar adb" data-w="79" style="background:var(--green)"></div></div><div class="fund-val">79%</div></div>
         <div class="adopt-pair"><div class="lbl">Closed models</div><div class="fund-bar-wrap"><div class="fund-bar adb" data-w="71" style="background:var(--grey-1)"></div></div><div class="fund-val">71%</div></div>
         <div style="font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin:22px 0 0">How they combine</div>
@@ -176,55 +173,78 @@
           <div data-tip="<b>50% use both</b><br>The two are largely complementary" style="width:50%;background:var(--seed-1)">50%<small>Both</small></div>
           <div data-tip="<b>21% closed only</b><br>Use closed-source models exclusively" style="width:21%;background:var(--grey-1)">21%<small>CS only</small></div>
         </div>
-        <div class="caption">Source: Mozilla / SlashData 2026 developer survey. Most teams treat open and closed as complements, with 50% running both, 29% open only and 21% closed only.</div>
+        <div class="caption">Open covers 5.1 use cases per developer against 4.6 for closed.</div>
       </div>
       <div class="panel reveal">
-        <div class="panel-title">Where open adoption peaks, and where closed still edges it</div>
-        <div class="panel-sub">Open-model adoption by region. Greater China and East Asia lead at 89%. South America and Western Europe are the only two regions where closed adoption exceeds open.</div>
+        <div class="panel-title">Open adoption by region</div>
+        <div class="panel-sub">Only in South America and Western Europe does closed run ahead.</div>
         <div id="regionChart"></div>
-        <div class="caption">Same survey, by developer region. In South America and Western Europe, and only there, closed-model adoption runs ahead of open.</div>
       </div>
     </div>
 
     <div class="grid2">
       <div class="panel reveal">
         <div class="panel-title">Production rate by company size</div>
-        <div class="panel-sub">Scale rules out a resources explanation. Closed climbs 54% &rarr; 73% with company size. Open moves 53% &rarr; 57%.</div>
+        <div class="panel-sub">Scale closes the closed gap and leaves the open one where it was: tooling, not budget.</div>
         <div class="legend"><span><i style="background:var(--grey-1)"></i>Closed models</span><span><i style="background:var(--green)"></i>Open models</span></div>
         <div id="prodChart"></div>
-        <div class="caption">Enterprises can buy their way through closed deployment. Open deployment waits on tooling that remains unfinished. Source: Mozilla / SlashData 2026 developer survey.</div>
+        <div class="caption">Professional developers, n=954.</div>
       </div>
       <div class="panel reveal">
-        <div class="panel-title">Why teams churn: challenges with open models</div>
-        <div class="panel-sub">&Delta; = churned &minus; still using, in percentage points. The biggest gaps (performance, integration, maintenance) are operational. Hover the bars.</div>
+        <div class="panel-title">Why teams churn</div>
+        <div class="panel-sub">&Delta; = churned &minus; still using. Cost and compliance are flat; the operational rows are what leavers name.</div>
         <div class="legend"><span><i style="background:var(--green)"></i>Still using open</span><span><i style="background:var(--orange)"></i>Churned away</span></div>
         <div id="churnChart"></div>
-        <div class="caption">Mozilla survey, n=1,410. &ldquo;What are the main challenges you face when working with open or open-source AI models?&rdquo;</div>
+        <div class="caption">n=1,410.</div>
       </div>
     </div>
 
     <div class="panel reveal">
-      <div class="panel-title">The same challenges, everywhere: what blocks open by region</div>
-      <div class="panel-sub">Share of current and churned open-model developers naming each challenge, by region. Warmer cells mean more developers blocked. The top rows are operational in every region: infrastructure cost, security and compliance, maintenance, deployment complexity. South Asia leans hardest on security and support. Only North America and Greater China have more than 15% reporting no major challenges.</div>
+      <div class="panel-title">Every region names the same blockers</div>
       <div class="heat-scroll"><table class="fintab moz t3">
         <tr><th>Challenge</th><th>W. Europe & Israel</th><th>N. America</th><th>Greater China</th><th>South Asia</th><th>East Asia ex GC</th><th>S. America</th><th>E. Europe & CIS</th><th>Oceania</th><th>All</th></tr>
         <tr><td class="co">High infrastructure or compute costs</td><td class="num" style="background:#FFD9BC">25%</td><td class="num" style="background:#FFD9BC">26%</td><td class="num" style="background:#FFD9BC">29%</td><td class="num" style="background:#FFD9BC">28%</td><td class="num" style="background:#FFD9BC">28%</td><td class="num" style="background:#FFD9BC">28%</td><td class="num" style="background:#FFD9BC">29%</td><td class="num" style="background:#FFF6EF">18%</td><td class="num" style="background:#FFD9BC">27%</td></tr><tr><td class="co">Security, privacy, or compliance concerns</td><td class="num" style="background:#FFEBDD">20%</td><td class="num" style="background:#FFD9BC">27%</td><td class="num" style="background:#FFF6EF">18%</td><td class="num" style="background:var(--orange)">39%</td><td class="num" style="background:#FFD9BC">29%</td><td class="num" style="background:#FFD9BC">28%</td><td class="num" style="background:#FFD9BC">25%</td><td class="num" style="background:#FFEBDD">22%</td><td class="num" style="background:#FFD9BC">26%</td></tr><tr><td class="co">Ongoing maintenance and updates</td><td class="num" style="background:#FFD9BC">27%</td><td class="num" style="background:#FFD9BC">26%</td><td class="num" style="background:#FFF6EF">18%</td><td class="num" style="background:#FFD9BC">26%</td><td class="num" style="background:#FFF6EF">20%</td><td class="num" style="background:var(--orange)">31%</td><td class="num" style="background:#FFEBDD">21%</td><td class="num" style="background:#FFD9BC">25%</td><td class="num" style="background:#FFEBDD">24%</td></tr><tr><td class="co">Complexity of deployment, hosting, or scaling</td><td class="num" style="background:#FFD9BC">27%</td><td class="num" style="background:#FFEBDD">24%</td><td class="num" style="background:#FFF6EF">19%</td><td class="num" style="background:#FFEBDD">24%</td><td class="num" style="background:#fff">11%</td><td class="num" style="background:var(--orange)">30%</td><td class="num" style="background:#FFD9BC">26%</td><td class="num" style="background:#FFD9BC">25%</td><td class="num" style="background:#FFEBDD">23%</td></tr><tr><td class="co">Lack of specialised support</td><td class="num" style="background:#FFF6EF">17%</td><td class="num" style="background:#FFF6EF">16%</td><td class="num" style="background:#FFEBDD">21%</td><td class="num" style="background:var(--orange)">31%</td><td class="num" style="background:#FFEBDD">24%</td><td class="num" style="background:#FFEBDD">23%</td><td class="num" style="background:#FFEBDD">23%</td><td class="num" style="background:var(--orange)">32%</td><td class="num" style="background:#FFEBDD">22%</td></tr><tr><td class="co">Difficulty evaluating or comparing models</td><td class="num" style="background:#fff">14%</td><td class="num" style="background:#FFF6EF">17%</td><td class="num" style="background:#fff">14%</td><td class="num" style="background:#FFEBDD">23%</td><td class="num" style="background:#FFF6EF">16%</td><td class="num" style="background:#FFD9BC">26%</td><td class="num" style="background:#FFD9BC">25%</td><td class="num" style="background:#FFF6EF">18%</td><td class="num" style="background:#FFF6EF">18%</td></tr><tr><td class="co">Difficulty fine-tuning or customising</td><td class="num" style="background:#FFEBDD">22%</td><td class="num" style="background:#FFF6EF">18%</td><td class="num" style="background:#FFF6EF">18%</td><td class="num" style="background:#FFF6EF">20%</td><td class="num" style="background:#fff">11%</td><td class="num" style="background:#FFEBDD">22%</td><td class="num" style="background:#FFF6EF">18%</td><td class="num" style="background:#fff">12%</td><td class="num" style="background:#FFF6EF">18%</td></tr><tr><td class="co">Difficulty integrating into existing systems</td><td class="num" style="background:#FFF6EF">19%</td><td class="num" style="background:#FFEBDD">21%</td><td class="num" style="background:#fff">14%</td><td class="num" style="background:#FFEBDD">20%</td><td class="num" style="background:#fff">7%</td><td class="num" style="background:#FFD9BC">26%</td><td class="num" style="background:#FFF6EF">19%</td><td class="num" style="background:#FFEBDD">20%</td><td class="num" style="background:#FFF6EF">18%</td></tr><tr><td class="co">Insufficient documentation or learning resources</td><td class="num" style="background:#FFF6EF">18%</td><td class="num" style="background:#fff">15%</td><td class="num" style="background:#FFF6EF">15%</td><td class="num" style="background:#FFF6EF">17%</td><td class="num" style="background:#FFF6EF">15%</td><td class="num" style="background:#FFF6EF">20%</td><td class="num" style="background:#FFEBDD">24%</td><td class="num" style="background:#FFF6EF">15%</td><td class="num" style="background:#FFF6EF">17%</td></tr><tr><td class="co">Model performance is not good enough</td><td class="num" style="background:#FFF6EF">18%</td><td class="num" style="background:#FFF6EF">15%</td><td class="num" style="background:#fff">13%</td><td class="num" style="background:#FFEBDD">22%</td><td class="num" style="background:#FFF6EF">16%</td><td class="num" style="background:#FFF6EF">17%</td><td class="num" style="background:#FFF6EF">19%</td><td class="num" style="background:#fff">8%</td><td class="num" style="background:#FFF6EF">17%</td></tr><tr><td class="co">No major challenges</td><td class="num" style="background:#fff">9%</td><td class="num" style="background:#FFEBDD">21%</td><td class="num" style="background:#FFF6EF">16%</td><td class="num" style="background:#fff">5%</td><td class="num" style="background:#fff">14%</td><td class="num" style="background:#fff">4%</td><td class="num" style="background:#fff">8%</td><td class="num" style="background:#fff">12%</td><td class="num" style="background:#fff">12%</td></tr>
         <tr class="nrow"><td class="co">Weighted sample size</td><td class="num">286</td><td class="num">277</td><td class="num">206</td><td class="num">192</td><td class="num">164</td><td class="num">147</td><td class="num t1mid">98</td><td class="num t1low">39</td><td class="num">1411</td></tr>
       </table></div>
-      <div class="caption">Source: Mozilla / SlashData 2026 developer survey (MZCS1). n=1,410 current or churned open-model developers. The Oceania column (n=39) and Eastern Europe &amp; CIS (n=98) fall below reliable thresholds.</div>
+      <div class="caption">n=1,411. Oceania (n=39) and E. Europe &amp; CIS (n=98) fall below reliable thresholds.</div>
+    </div>
+
+    <div class="panel reveal">
+      <div class="panel-title">Where closed still leads</div>
+      <div class="opt-stats" style="margin-top:14px">
+        <div class="opt-stat"><b>92 Elo</b><span>Fable 5 over K3 on GDPval-AA v2, expert knowledge work</span></div>
+        <div class="opt-stat"><b>89% vs 41%</b><span>1M-token multi-needle retrieval, Gemini 3.1 Pro vs DeepSeek V4-Pro</span></div>
+        <div class="opt-stat"><b>SOC 2 &middot; HIPAA &middot; ZDR</b><span>packaged by default</span></div>
+        <div class="opt-stat"><b>A counterparty</b><span>to hold liable</span></div>
+      </div>
+    </div>
+
+    <div class="panel reveal">
+      <div class="panel-title">Trust and safety tooling is being built the way cybersecurity was: as open, shared infrastructure</div>
+      <div class="panel-sub">The safety stack sits above the model. Until recently every platform built or bought its own. ROOST is open-sourcing it as shared infrastructure.</div>
+      <div class="hfsteps" style="grid-template-columns:repeat(4,1fr)">
+        <div><span class="n">Detection</span><b>Osprey</b><small>Runs a platform's live event stream against rules its own safety team writes. Self-hosted; data never leaves. V1.0 Jan 2026; used by Bluesky, Discord and Matrix; 445M+ events a day.</small></div>
+        <div><span class="n">Investigation</span><b>Osprey</b><small>Analysts search accounts and IPs to investigate what the rules don't catch.</small></div>
+        <div><span class="n">Review</span><b>Coop</b><small>Takes flagged content in via API, auto-actions what policy allows, routes the rest to human reviewers. Cove's codebase, open-sourced Feb 2026. Reviewer-wellness protections on by default.</small></div>
+        <div><span class="n">Enforcement</span><b>Coop + Model Community</b><small>Audit trail, appeals and enforcement webhooks; hash matching against known CSAM, NCII and terrorist content, with NCMEC reporting. Anchored on gpt-oss-safeguard (OpenAI, Oct 2025), a reasoning model that reads the platform's written policy alongside the content.</small></div>
+      </div>
+      <div class="kbox neutral">
+        <div class="kh">Why open &middot; Smyte, 21 June 2018</div>
+        <p>Twitter acquired Smyte and shut off its API within the hour. Customers on multi-year contracts got about 30 minutes' notice. Discord rebuilt its safety stack from scratch; that rebuild became Osprey.</p>
+      </div>
+      <div class="caption">A platform brings its own policies. A community forum and a companion-chatbot developer can run the same open weights and the same review console against different rulebooks. Interested-party note: Mozilla is a listed ROOST partner. Sources: TechCrunch, The Register (Jun 2018); Platformer (Feb 2025); ROOST launch letter, roadmap and Osprey / Coop posts (2025&ndash;26); InfoQ (Mar 2026).</div>
     </div>
   </div>
 </section>
 
 <hr class="hr">
 
-<!-- ============ SECTION 02: THE STACK ============ -->
+<!-- ============ SECTION 02 (cont.): THE STACK ============ -->
 <section id="stack">
   <div class="wrap">
-    <div class="section-tag reveal"><span class="section-num">02</span><span class="section-label">The open-source AI stack</span></div>
+    <div class="section-tag reveal"><span class="section-num">02</span><span class="section-label">The open-source AI stack &middot; continued</span></div>
     <h2 class="sec reveal">The open stack scores high on capability,<br>low on operations.</h2>
-    <p class="lede reveal">Nine layers and 48 components of the stack scored across 10 criteria (1&ndash;5). Click a layer to open its components. Each carries its own criterion scores, maturity grade and open-vs-closed parity verdict, and surfaces some of its most-starred open-source projects.</p>
-    <p class="lede reveal" style="margin-top:10px">Hover any cell for detail.</p>
+    <p class="lede reveal">Nine layers, 48 components, nine criteria. Click a layer to open it.</p>
     <div class="legend reveal" style="margin-top:26px"><span><i style="background:var(--green)"></i>Strong</span><span><i style="background:var(--seed)"></i>Viable, but fragmented</span><span><i style="background:var(--orange)"></i>Early stage</span></div>
 
     <div class="heat-scroll reveal"><div class="stack" id="stackAcc" style="margin-top:0;min-width:1020px"></div></div>
@@ -236,156 +256,92 @@
       <span><i style="background:var(--orange)"></i>Weak (&lt;2.5)</span>
       <span class="opgap">the operational gap = standardization + enterprise readiness</span>
     </div>
-    <div class="kbox green reveal">
-      <div class="kh">Movement this edition &middot; Infrastructure &rarr; standardization 3.1 &rarr; 3.4 &#9650;</div>
-      <p>KDA-class linear attention broke runtime compatibility, so loading weights no longer guaranteed serving. Moonshot resolved it upstream by contributing KDA prefix caching to vLLM, shipped with the 27 July weights, which strengthens standardization while concentrating influence over the standard.</p>
-      <p><b>Watch:</b> whether the next divergent architecture also lands upstream, or forks the serving layer.</p>
-    </div>
-    <div class="caption reveal">Cells are scores per maturity criterion (1&ndash;5), ordered strongest to weakest left to right. Layer rows are the means of their components. The two coldest columns, standardization and enterprise readiness, repeat down every layer and every component. That repeating cold edge is the operational gap. Source: Mozilla open source AI stack map, July 2026, 48 subcomponents across 9 layers.</div>
+    <div class="caption reveal">Standardization and enterprise readiness are the coldest columns in every layer: the operational gap. Infrastructure standardization moved 3.1 &rarr; 3.4 after Moonshot upstreamed KDA caching to vLLM. Source: Mozilla stack map, July 2026.</div>
   </div>
 </section>
 
 <hr class="hr">
-
-<!-- ============ SECTION 03: WHO'S BETTING ============ -->
-<section id="betting">
-  <div class="wrap">
-    <div class="section-tag reveal"><span class="section-num">03</span><span class="section-label">Who's betting on it</span></div>
-    <h2 class="sec reveal">Open-weights are a business model.</h2>
-    <p class="lede reveal">Open-weight AI is a commercial market at multi-hundred-billion-dollar scale, built by funded companies and run in production by global enterprises.</p>
-
-    <div class="panel reveal">
-      <div class="panel-title">The venture-funded open ecosystem, total disclosed funding (USD M)</div>
-      <div class="panel-sub">Total disclosed funding, USD millions. Color marks the stack layer. Bars grow as you scroll.</div>
-      <div class="legend"><span><i style="background:var(--green)"></i>Models</span><span><i style="background:var(--aqua)"></i>Inference</span><span><i style="background:var(--seed)"></i>Tooling / hub</span><span><i style="background:var(--orange)"></i>Compute / hardware</span></div>
-      <div id="fundChart"></div>
-      <div class="caption">Source: public filings and reporting, June 2026. Bars scaled to DeepSeek's $7.4B. Thinking Machines Lab is shown at disclosed funding, since $12B is a valuation. Zhipu AI and MiniMax went public (HK IPO 2026) with undisclosed totals. Corporate strategics (Nvidia, Salesforce, AMD, Google, IBM, ASML, Tencent, CATL, Schwarz Group) back the same ecosystem across model, inference and tooling layers.</div>
-    </div>
-    <div class="panel reveal">
-      <div class="panel-title">Financial maturity of the open ecosystem</div>
-      <div class="panel-sub">Funding, valuation and revenue traction for the companies carrying the open stack. The ecosystem has moved from grants to venture scale to public markets.</div>
-      <div class="heat-scroll"><table class="fintab" id="finTable">
-        <tr><th>Company</th><th>HQ</th><th>Layer</th><th>Disclosed funding</th><th>Valuation</th><th>Revenue signal</th><th>Leading investors</th><th>Stage</th></tr>
-        <tr><td class="co">Databricks</td><td>USA</td><td>Enterprise platform</td><td>&mdash;</td><td>&mdash;</td><td class="rev">$5.4B run-rate</td><td class="inv">&mdash;</td><td>Pre-IPO</td></tr>
-        <tr><td class="co">DeepSeek</td><td>China</td><td>Frontier open weights</td><td>$7.4B</td><td>$50B+</td><td class="rev">~$220M ARR</td><td class="inv">Liang Wenfeng &middot; Tencent &middot; CATL &middot; China National AI Fund</td><td>Private</td></tr>
-        <tr><td class="co">Mistral AI</td><td>France</td><td>Open weights + platform</td><td>$3.05B</td><td>~$14B (talks at &euro;20B)</td><td class="rev">~$400M ARR, 20&times; YoY</td><td class="inv">ASML &middot; a16z &middot; Lightspeed &middot; Nvidia</td><td>Private</td></tr>
-        <tr><td class="co">Moonshot AI</td><td>China</td><td>Open weights (Kimi)</td><td>$3.9B</td><td>&mdash;</td><td>&mdash;</td><td class="inv">Meituan/Long-Z &middot; Alibaba &middot; Tencent &middot; HongShan</td><td>Private</td></tr>
-        <tr><td class="co">Zhipu AI</td><td>China</td><td>Open weights (GLM)</td><td>Undisclosed</td><td>Public</td><td>&mdash;</td><td class="inv">Public (HK IPO 2026), prior Alibaba and Tencent</td><td class="pub">HK IPO 2026</td></tr>
-        <tr><td class="co">MiniMax</td><td>China</td><td>Open weights</td><td>Undisclosed</td><td>Public</td><td>&mdash;</td><td class="inv">Public (HK IPO 2026)</td><td class="pub">HK IPO 2026</td></tr>
-        <tr><td class="co">Cohere</td><td>Canada</td><td>Enterprise / on-prem</td><td>$1.7B</td><td>&mdash;</td><td>Command A+ open-sourced May 2026</td><td class="inv">Radical Ventures &middot; Nvidia &middot; AMD &middot; Schwarz Group</td><td>Private</td></tr>
-        <tr><td class="co">Cerebras</td><td>USA</td><td>Compute</td><td>$2.1B</td><td>&mdash;</td><td>&mdash;</td><td class="inv">Fidelity &middot; Atreides &middot; G42 &middot; Tiger Global</td><td>Private</td></tr>
-        <tr><td class="co">Reflection AI</td><td>USA</td><td>Open weights</td><td>$2.13B</td><td>&mdash;</td><td>&mdash;</td><td class="inv">Nvidia &middot; Disruptive &middot; Sequoia &middot; Lightspeed &middot; DST Global</td><td>Private</td></tr>
-        <tr><td class="co">Together AI</td><td>USA</td><td>Inference cloud</td><td>$1.334B</td><td>&mdash;</td><td>&mdash;</td><td class="inv">Aramco Ventures &middot; General Catalyst &middot; Prosperity7 &middot; Nvidia</td><td>Private</td></tr>
-        <tr><td class="co">Hugging Face</td><td>USA</td><td>Hub</td><td>$400M</td><td>&mdash;</td><td>&mdash;</td><td class="inv">Salesforce &middot; Google &middot; Nvidia &middot; IBM</td><td>Private</td></tr>
-        <tr><td class="co">LangChain</td><td>USA</td><td>Harness tooling</td><td>$260M</td><td>&mdash;</td><td>126k+ stars, 60% dev share</td><td class="inv">IVP &middot; Sequoia &middot; Benchmark &middot; CapitalG</td><td>Private</td></tr>
-      </table></div>
-      <div class="caption">Five revenue models are proven at scale, from hosted inference and enterprise platforms to on-prem licensing, fine-tuning services and harness tooling. &ldquo;&mdash;&rdquo; = not publicly disclosed.</div>
-    </div>
-
-    <div class="grid2">
-      <div class="panel reveal">
-        <div class="panel-title">The metered model breaks at scale</div>
-        <div class="panel-sub">Closed frontier models are sold by the token, and at production scale the meter becomes the problem.</div>
-        <div id="meterCards"></div>
-      </div>
-      <div class="panel reveal">
-        <div class="panel-title">A fifth of the usage, 4% of the revenue</div>
-        <div class="panel-sub">On OpenRouter (May&ndash;Sep 2025), closed models held ~80% of usage and ~96% of revenue. Price drives it. At ~90% parity, closed costs ~6&times; more per call.</div>
-        <div id="decoupleChart"></div>
-        <div class="big-callout" data-tip="<b>Nagle&ndash;Yue study, Linux Foundation</b><br>At ~90% parity, closed models cost ~6&times; more per call. The asymmetry compounds to ~$24.8B a year."><div class="bc-num">~$24.8B</div><div class="bc-lab">in unrealized annual savings &mdash; the Nagle&ndash;Yue study for the Linux Foundation's estimate of the open-vs-closed price asymmetry, at ~6&times; the cost per call for comparable capability</div></div>
-        <div class="caption">Where developers route by cost, they route to open weights.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<hr class="hr">
-<!-- ============ SECTION 04: SOVEREIGNTY MAP ============ -->
+<!-- ============ SECTION 03: SOVEREIGNTY ============ -->
 <section id="sovereignty">
   <div class="wrap">
-    <div class="section-tag reveal"><span class="section-num">04</span><span class="section-label">Why it's happening everywhere</span></div>
-    <h2 class="sec reveal">Open is a sovereignty choice.<br>Seventy governments are already treating it as one.</h2>
-    <p class="lede reveal">More than 70 national AI strategies are live. The strategic question is now which layer of the stack a country can own.</p>
+    <div class="section-tag reveal"><span class="section-num">03</span><span class="section-label">Why they want the weights</span></div>
+    <h2 class="sec reveal">Why buyers and governments<br>want the weights anyway.</h2>
+    <p class="lede reveal">A frontier model went dark for nineteen days. Metered pricing broke budgets. Washington debated a ban and declined it.</p>
 
     <div class="grid2">
       <div class="panel reveal">
         <div class="panel-title">The case for open is optionality</div>
-        <div class="panel-sub" style="margin-bottom:8px">The strategic case for open is the ability to leave, and the cloud era proved the cost of its absence.</div>
         <div class="opt-stats">
-          <div class="opt-stat" data-tip="<b>The exit penalty is real</b><br>Moving a single petabyte out of AWS S3 runs roughly $90,000&ndash;$120,000 in egress fees"><b>$90&ndash;120k</b><span>to move one petabyte out of AWS S3</span></div>
-          <div class="opt-stat" data-tip="<b>IDC</b><br>About 80% of enterprises are now repatriating some workloads, and 61% report cost reductions above 25%"><b>80%</b><span>of enterprises now repatriating workloads</span></div>
-          <div class="opt-stat" data-tip="<b>37signals</b><br>Cut a $3.2M annual cloud bill to under $1M, with AWS waiving a $250,000 egress fee to let it leave"><b>$3.2M &rarr; &lt;$1M</b><span>37signals' cloud bill after leaving</span></div>
-          <div class="opt-stat" data-tip="<b>GEICO</b><br>Repatriated after cloud costs ran 2.5&times; expectations"><b>2.5&times;</b><span>what GEICO's cloud costs ran over plan</span></div>
+          <div class="opt-stat" data-tip="<b>The exit penalty</b><br>Egress fees to move one petabyte out of AWS S3"><b>$90&ndash;120k</b><span>to move one petabyte out of AWS S3</span></div>
+          <div class="opt-stat" data-tip="<b>IDC</b><br>About 80% of enterprises are repatriating some workloads"><b>80%</b><span>of enterprises repatriating workloads</span></div>
+          <div class="opt-stat" data-tip="<b>37signals</b><br>Projected five-year savings after leaving the cloud"><b>$10M+</b><span>37signals' five-year savings after leaving</span></div>
+          <div class="opt-stat" data-tip="<b>GEICO</b><br>Cloud costs ran 2.5&times; expectations before repatriating"><b>2.5&times;</b><span>GEICO's cloud costs against plan</span></div>
         </div>
-        <div class="caption" style="margin-top:14px">Closed model APIs reproduce the same trap. Build on a proprietary endpoint and you inherit the vendor's pricing changes with no clean exit. Open weights are exit rights.</div>
+        <div class="caption" style="margin-top:14px">Sources: IDC; 37signals; GEICO SREcon 2024.</div>
       </div>
       <div class="panel reveal">
-        <div class="panel-title">The largest source of open weights is China. By design.</div>
-        <div class="panel-sub">Cumulative Hugging Face downloads, March 2026</div>
+        <div class="panel-title">China out-downloads everyone</div>
+        <div class="panel-sub">Cumulative Hugging Face downloads, March 2026.</div>
         <div id="dlChart"></div>
-        <div class="panel-sub" style="margin:14px 0 0">In February 2026 Qwen out-downloaded the next eight organizations combined. On OpenRouter, Chinese open-weight models rose from under 2% of tokens in late 2024 to more than 45% of weekly traffic by April 2026, and about 61% among the ten most-used models. DeepSeek reports 26,000+ enterprise accounts, and 58% of new AI startups in 2025 included it in their stack, even as at least eight jurisdictions restricted the hosted service. The resolution is architectural. Enterprises ban the hosted app and adopt the weights anyway, self-hosted or via Western endpoints.</div>
+        <div class="opt-stats" style="margin-top:14px">
+          <div class="opt-stat"><b>46%</b><span>peak Chinese share of routed OpenRouter tokens</span></div>
+          <div class="opt-stat"><b>26,000+</b><span>DeepSeek enterprise accounts</span></div>
+        </div>
+        <div class="caption">Sources: Hugging Face; OpenRouter; CNBC.</div>
       </div>
     </div>
 
     <div class="panel reveal">
       <div class="panel-title">For nineteen days, the newest frontier model went dark</div>
-      <div class="panel-sub">Optionality stopped being abstract. Everyone building on that endpoint watched both decisions from the outside.</div>
       <div style="margin-top:16px">
         <div class="tlrow"><div class="d">Jun 9</div><div class="t">Anthropic ships Fable 5 and Mythos 5.</div></div>
-        <div class="tlrow hot"><div class="d">Jun 12</div><div class="t">Commerce applies export controls, effective immediately, barring access by any foreign national inside or outside the US, including Anthropic's own staff. Nationality cannot be verified in real time, so both models go dark for everyone.</div></div>
-        <div class="tlrow"><div class="d">Jun 26</div><div class="t">Partial clearance. Mythos is restored to roughly 100 vetted US critical-infrastructure organizations.</div></div>
-        <div class="tlrow"><div class="d">Jun 30</div><div class="t">Controls lifted.</div></div>
-        <div class="tlrow"><div class="d">Jul 1</div><div class="t">Fable 5 restored globally, nineteen days after it was cut.</div></div>
-        <div class="tlrow"><div class="d">Jul 16</div><div class="t">Moonshot opens the K3 API, a frontier-class model on a release path no export order can reach once the weights land.</div></div>
+        <div class="tlrow hot"><div class="d">Jun 12</div><div class="t">Commerce bars foreign-national access. Both models go dark for everyone.</div></div>
+        <div class="tlrow"><div class="d">Jul 1</div><div class="t">Fable 5 restored.</div></div>
+        <div class="tlrow"><div class="d">Jul 27</div><div class="t">K3 weights public. No recall.</div></div>
       </div>
       <div class="kbox green">
-        <div class="kh">The mirror</div>
-        <p>Six weeks later the same lever pointed the other way and found nothing to grip. Access can be revoked and restored. A weight release cannot be withdrawn once the files are distributed. The two decisions differ in their reversibility.</p>
-        <p><b>You can switch off a model. You cannot switch off a copy already running on a machine you hold.</b> Sovereignty is this same argument at national scale.</p>
+        <p><b>You can switch off a model. You cannot switch off a copy already running on a machine you hold.</b></p>
       </div>
-      <div class="caption">Sources: Commerce Department order (12 Jun 2026), Anthropic status disclosures, Moonshot AI, OSTP remarks (22 Jul 2026).</div>
+      <div class="caption">Sources: Anthropic; Commerce/BIS via Bloomberg; Moonshot.</div>
     </div>
 
     <div class="panel reveal">
-      <div class="panel-title">Washington cannot un-release a model either</div>
-      <div class="panel-sub">Policy is still in the drafting stage, while the conditions that would make enforcement feasible have already lapsed.</div>
-      <div class="flow3">
-        <div>
-          <div class="fh">Tools</div>
-          <div class="ft">Five under consideration</div>
-          <ul><li>Entity List designation</li><li>Federal procurement limits</li><li>Security advisories</li><li>Liability requirements</li><li>Public pressure</li></ul>
-        </div>
-        <div>
-          <div class="fh">Actions</div>
-          <div class="ft">Treasury opens the door to sanctions</div>
-          <p>Secretary Bessent, 21 July: the government will examine Chinese open-source models for IP theft, and may sanction.</p>
-        </div>
-        <div>
-          <div class="fh">The problem</div>
-          <div class="ft">Downloadable weights resist a ban</div>
-          <p>An outright prohibition gets harder to enforce as adoption grows. Every copy already held is outside the reach of the order.</p>
-        </div>
+      <div class="panel-title">Pay-per-use AI is blowing up enterprise budgets</div>
+      <div id="meterCards"></div>
+    </div>
+
+    <div class="panel reveal">
+      <div class="panel-title">Washington considered a ban and, so far, has not pursued one</div>
+      <div style="margin-top:16px">
+        <div class="tlrow hot"><div class="d">Jul 21&ndash;22</div><div class="t">Bessent floats sanctions. Kratsios accuses Moonshot of distilling Fable.</div></div>
+        <div class="tlrow"><div class="d">Aug 4&ndash;5</div><div class="t">White House exempts open weights, US and Chinese, from pre-release testing.</div></div>
+        <div class="tlrow hot"><div class="d">Sept 8</div><div class="t">NSA/CISA/FBI advisory asserts Fable &rarr; K3; tells US providers to degrade suspected distiller accounts.</div></div>
+        <div class="tlrow"><div class="d">Sept 10</div><div class="t">Anthropic's report: 151M exchanges by Alibaba, 23M by Moonshot. Target named as Opus.</div></div>
       </div>
-      <div class="caption">Sanctions rely on an enforceable chokepoint. Once open weights have been downloaded across many jurisdictions, no such chokepoint remains. Sources: Axios, Treasury, Fast Company, AI Weekly.</div>
+      <div class="flow3">
+        <div><div class="fh">An order</div><div class="ft">A Chinese vendor's hosted API: Commerce could plausibly restrict access</div></div>
+        <div><div class="fh">An order</div><div class="ft">Open weights already downloaded: no single point to restrict</div></div>
+        <div><div class="fh">An advisory</div><div class="ft">A US vendor's API: the vendor decides whether to act; the government recommended it</div></div>
+      </div>
+      <div class="caption">Claims in the advisory and in Anthropic's report should be read as allegations; neither party has released the underlying evidence. Sources: Treasury; OSTP; Anthropic; CISA AA26-251A; MOFCOM.</div>
     </div>
 
     <div class="panel reveal">
       <div class="panel-title">Open proliferation is now Chinese foreign policy</div>
-      <div class="panel-sub">The domestic directive became an international institution, in Shanghai, July 2026. Xi's first WAIC keynote centers open source, and WAICO launches with 29 founding states headquartered in Shanghai. Founders include Russia, Pakistan, Indonesia, Kazakhstan, Brazil and South Africa. No major Western democracy.</div>
       <svg viewBox="0 0 1180 560" style="width:100%;max-width:1060px;height:auto;margin-top:20px" role="img" aria-label="Diagram: Chinese open-weight proliferation as foreign policy">
         <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--black)"/></marker></defs>
 
         <rect x="0" y="0" width="1180" height="52" fill="var(--black)"/>
         <text x="24" y="32" style="font-size:14px;font-weight:800;fill:#fff;letter-spacing:.1em">INSTITUTIONAL ARM &#183; WAICO &#183; SHANGHAI, JULY 2026</text>
-        <text x="1156" y="32" text-anchor="end" style="font-size:13px;fill:#fff">29 founding states &#183; no major Western democracy</text>
+        <text x="1156" y="32" text-anchor="end" style="font-size:13px;fill:#fff">29 founding states &#183; 37 by end-July &#183; no major Western democracy</text>
 
         <rect x="0" y="86" width="352" height="180" fill="#fff" stroke="var(--black)" stroke-width="1.5"/>
         <text x="22" y="114" style="font-size:12px;font-weight:800;letter-spacing:.1em;fill:var(--orange)">SUPPLY</text>
         <text x="22" y="142" style="font-size:17px;font-weight:800">Codified directive</text>
         <text x="22" y="170" style="font-size:13px;fill:var(--grey--2)">AI-Plus directive and the 15th Five-Year Plan</text>
-        <text x="22" y="192" style="font-size:13px;fill:var(--grey--2)">make open-source proliferation a core</text>
-        <text x="22" y="214" style="font-size:13px;fill:var(--grey--2)">state objective.</text>
-        <text x="22" y="244" style="font-size:12.5px;font-weight:700">Macro hedge against chip export controls.</text>
+        <text x="22" y="192" style="font-size:13px;fill:var(--grey--2)">target a core AI industry above &#165;1.2T, with</text>
+        <text x="22" y="214" style="font-size:13px;fill:var(--grey--2)">open-source proliferation a state objective.</text>
+        <text x="22" y="244" style="font-size:12.5px;font-weight:700">Macro hedge: K3 claims ~2.5&#215; K2's scaling efficiency.</text>
 
         <line x1="364" y1="176" x2="404" y2="176" stroke="var(--black)" stroke-width="2" marker-end="url(#ar)"/>
 
@@ -405,7 +361,7 @@
         <text x="850" y="170" style="font-size:13px;fill:var(--grey--2)">The Global South diversifies away from US</text>
         <text x="850" y="192" style="font-size:13px;fill:var(--grey--2)">tech. Well-capitalised firms, Microsoft</text>
         <text x="850" y="214" style="font-size:13px;fill:var(--grey--2)">among them, adopt for cost per task.</text>
-        <text x="850" y="244" style="font-size:12.5px;font-weight:700">46.4% of routed tokens, against 35.7% US.</text>
+        <text x="850" y="244" style="font-size:12.5px;font-weight:700">Up to 46% of routed OpenRouter tokens are Chinese models.</text>
 
         <line x1="590" y1="266" x2="590" y2="306" stroke="var(--black)" stroke-width="2" marker-end="url(#ar)"/>
 
@@ -420,13 +376,24 @@
         <text x="624" y="348" style="font-size:12px;font-weight:800;letter-spacing:.1em;fill:var(--grey--1)">DISTRIBUTION RAILS</text>
         <text x="624" y="380" style="font-size:16px;font-weight:800">5,000 training slots over five years</text>
         <text x="624" y="410" style="font-size:13px;fill:var(--grey--2)">Pledged to developing countries, with cooperation</text>
-        <text x="624" y="434" style="font-size:13px;fill:var(--grey--2)">centres planned with ASEAN, the Arab League,</text>
-        <text x="624" y="458" style="font-size:13px;fill:var(--grey--2)">the African Union and BRICS.</text>
+        <text x="624" y="434" style="font-size:13px;fill:var(--grey--2)">centres with ASEAN, the Arab League and the African</text>
+        <text x="624" y="458" style="font-size:13px;fill:var(--grey--2)">Union. BRICS upgraded to a head-of-state pledge, 13 Sept.</text>
 
         <rect x="0" y="500" width="1180" height="48" fill="var(--primary)" stroke="var(--black)" stroke-width="1.5"/>
-        <text x="590" y="530" text-anchor="middle" style="font-size:14px;font-weight:800">A single-origin open commons stops being a commons.</text>
+        <text x="590" y="530" text-anchor="middle" style="font-size:14px;font-weight:800">An open commons supplied from one origin is a dependency.</text>
       </svg>
-            <div class="caption">WAICO is a China-aligned bloc, 29 members with zero major Western democracies. A single-origin open commons stops being a commons. Sources: State Council "AI Plus" (Aug 2025), 15th Five-Year Plan (Mar 2026), Xi WAIC keynote and WAICO founding (17 Jul 2026, Al Jazeera), Moonshot, OpenRouter.</div>
+            <div class="caption">WAICO: 37 members by end-July, no major Western democracy. BRICS pledge upgraded 13 Sept. Sources: State Council; gov.cn; MFA.</div>
+    </div>
+
+    <div class="panel reveal">
+      <div class="panel-title">The UK backed an air-gapped sovereign frontier model</div>
+      <div class="opt-stats" style="margin-top:14px">
+        <div class="opt-stat"><b>Isambard-AI</b><span>compute, from the &pound;500M Sovereign AI programme</span></div>
+        <div class="opt-stat"><b>Cosine</b><span>the developer, building Lumen Sovereign</span></div>
+        <div class="opt-stat"><b>13 partners</b><span>HSBC, Lloyds, NatWest, BAE, BT, LSEG, PwC among them</span></div>
+        <div class="opt-stat"><b>End 2026</b><span>air-gapped deployment. Only weights the customer holds can serve it</span></div>
+      </div>
+      <div class="caption">Source: Cosine, 8 Jun 2026.</div>
     </div>
 
     <div class="map-legend reveal" id="mapLegend"></div>
@@ -437,7 +404,90 @@
       <aside class="detail" id="detailPanel"></aside>
     </div>
     <div class="country-chips reveal" id="countryChips"></div>
-    <div class="caption reveal">Source: Open Source AI jurisdictions dataset, July 2026. Marker size scales with committed public and strategic capital.</div>
+    <div class="caption reveal">Source: Open Source AI jurisdictions dataset, September 2026. Marker size scales with committed capital.</div>
+  </div>
+</section>
+
+<hr class="hr">
+<!-- ============ SECTION 04: CAPITAL ============ -->
+<section id="betting">
+  <div class="wrap">
+    <div class="section-tag reveal"><span class="section-num">04</span><span class="section-label">Capital above the model</span></div>
+    <h2 class="sec reveal">Capital has already moved<br>above the model.</h2>
+    <p class="lede reveal">Nvidia bought Hugging Face for $12.93B. Stripe bought OpenRouter for ~$7.5B.</p>
+
+    <div class="panel reveal">
+      <div class="panel-title">Open labs raise at closed-lab scale: $7.4B to DeepSeek alone</div>
+      <div class="panel-sub">Total disclosed funding, USD.</div>
+      <div class="legend"><span><i style="background:var(--green)"></i>Models</span><span><i style="background:var(--aqua)"></i>Inference</span><span><i style="background:var(--seed)"></i>Tooling / hub</span><span><i style="background:var(--orange)"></i>Compute / hardware</span></div>
+      <div id="fundChart"></div>
+      <div class="caption">Hugging Face: $400M disclosed, sold for $12.93B. Census closed 18 Jun 2026, re-scored Aug 2026.</div>
+    </div>
+    <div class="panel reveal">
+      <div class="panel-title">Financial maturity of the open ecosystem</div>
+      <div class="heat-scroll"><table class="fintab" id="finTable">
+        <tr><th>Company</th><th>HQ</th><th>Layer</th><th>Disclosed funding</th><th>Valuation</th><th>Revenue signal</th><th>Leading investors</th><th>Stage</th></tr>
+        <tr><td class="co">Databricks</td><td>USA</td><td>Enterprise platform</td><td>$5B round, 13 Aug</td><td>$190B (from $134B six months earlier)</td><td class="rev">$7B run-rate, &gt;80% YoY in Q2</td><td class="inv">Coatue (lead) &middot; Blackstone &middot; MGX &middot; T. Rowe &middot; Sixth Street Growth</td><td>Private</td></tr>
+        <tr><td class="co">DeepSeek</td><td>China</td><td>Frontier open weights</td><td>$7.4B (~$2.8B founder's own)</td><td>$50B+</td><td class="rev">~$220M ARR (mid-2025, last disclosed)</td><td class="inv">Liang Wenfeng &middot; Tencent ($1.4B) &middot; CATL ($700M) &middot; China National AI Fund</td><td>Private</td></tr>
+        <tr><td class="co">Moonshot AI</td><td>China</td><td>Open weights (Kimi)</td><td>$7.3B</td><td>Pre-IPO track to $50B</td><td>&mdash;</td><td class="inv">Meituan/Long-Z &middot; Alibaba &middot; Tencent &middot; HongShan</td><td>Private</td></tr>
+        <tr><td class="co">Zhipu / Z.ai</td><td>China</td><td>Open weights (GLM)</td><td>$6.4B (~$1.5B private + $640M IPO + $4.3B placement)</td><td>Public</td><td>&mdash;</td><td class="inv">Public on 2513.HK since January; prior Alibaba and Tencent</td><td class="pub">Public</td></tr>
+        <tr><td class="co">Mistral AI</td><td>France</td><td>Open weights + platform</td><td>$3.9B; ~&euro;3B in talks</td><td>~&euro;20B in talks (&euro;11.7B, Sep 2025)</td><td class="rev">~$400M ARR (V1 figure)</td><td class="inv">ASML ($1.4B) &middot; a16z &middot; Lightspeed &middot; Nvidia; Samsung in advanced talks for up to &euro;1B</td><td>Private</td></tr>
+        <tr><td class="co">MiniMax</td><td>China</td><td>Open weights</td><td>$3.7B (~$1.15B private + ~$590M IPO + $2B placement)</td><td>Public</td><td>&mdash;</td><td class="inv">Public on HKEX</td><td class="pub">Public</td></tr>
+        <tr><td class="co">Reflection AI</td><td>USA</td><td>Open weights</td><td>$4.6B</td><td>&mdash;</td><td>&mdash;</td><td class="inv">Nvidia &middot; Disruptive &middot; Sequoia &middot; Lightspeed &middot; DST Global</td><td>Private</td></tr>
+        <tr><td class="co">Cerebras</td><td>USA</td><td>Compute</td><td>$3.7B private</td><td>Public</td><td>&mdash;</td><td class="inv">Fidelity &middot; Atreides &middot; G42 &middot; Tiger Global; $5.55B IPO in May</td><td class="pub">IPO May 2026</td></tr>
+        <tr><td class="co">StepFun</td><td>China</td><td>Open weights</td><td>$3.2B</td><td>&mdash;</td><td>&mdash;</td><td class="inv">HK listing planned late 2026</td><td>Private</td></tr>
+        <tr><td class="co">Baseten</td><td>USA</td><td>Inference</td><td>$2.1B</td><td>&mdash;</td><td>&mdash;</td><td class="inv">IVP &middot; CapitalG &middot; Nvidia</td><td>Private</td></tr>
+        <tr><td class="co">Thinking Machines</td><td>USA</td><td>Open weights + training loop (Tinker)</td><td>$2.0B</td><td>~$12B</td><td>Inkling (Apache 2.0) Jul 15; Inkling-Small Jul 30</td><td class="inv">a16z &middot; Nvidia &middot; AMD &middot; Cisco</td><td>Private</td></tr>
+        <tr><td class="co">Fireworks AI</td><td>USA</td><td>Inference</td><td>$1.8B</td><td>&mdash;</td><td>&mdash;</td><td class="inv">Sequoia &middot; Nvidia &middot; AMD &middot; Index</td><td>Private</td></tr>
+        <tr><td class="co">Cohere</td><td>Canada</td><td>Enterprise / on-prem</td><td>$1.6B closed (~$600M Series E not confirmed)</td><td>~$20B EV combined with Aleph Alpha</td><td>Command A+ under Apache 2.0, May 2026</td><td class="inv">Radical Ventures &middot; Nvidia &middot; AMD &middot; Schwarz Group ($600M lead, not yet closed)</td><td>Private</td></tr>
+        <tr><td class="co">Together AI</td><td>USA</td><td>Inference cloud</td><td>$1.3B; $800M in July</td><td>$8.3B</td><td>&mdash;</td><td class="inv">Aramco Ventures (lead) &middot; General Catalyst &middot; Prosperity7 &middot; Nvidia</td><td>Private</td></tr>
+        <tr><td class="co">Hugging Face</td><td>USA / France</td><td>Hub</td><td>$400M</td><td>$12.93B (acquisition)</td><td>&mdash;</td><td class="inv">Salesforce &middot; Google &middot; Nvidia &middot; IBM &middot; AMD &middot; Intel &middot; Qualcomm</td><td class="pub">Acquired by Nvidia, 3 Sept 2026</td></tr>
+        <tr><td class="co">LangChain</td><td>USA</td><td>Harness tooling</td><td>$260M</td><td>&mdash;</td><td>126k+ stars, ~60% dev share</td><td class="inv">IVP &middot; Sequoia &middot; Benchmark &middot; CapitalG</td><td>Private</td></tr>
+        <tr><td class="co">Prime Intellect</td><td>USA</td><td>Post-training platform (ADAPT layer)</td><td>$130M Series A, July</td><td>&mdash;</td><td>&mdash;</td><td class="inv">Radical Ventures; Aaron Levie &middot; Aravind Srinivas &middot; John Schulman &middot; Matthew Prince</td><td>Private</td></tr>
+      </table></div>
+      <div class="caption">"&mdash;" = not disclosed. Mistral's round is in talks.</div>
+    </div>
+
+    <div class="panel reveal">
+      <div class="panel-title">Every layer of the open stack has now been acquired</div>
+      <div class="heat-scroll"><table class="fintab">
+        <tr><th>Acquirer</th><th>Target</th><th>What it does</th><th>Value</th><th>Date</th></tr>
+        <tr><td class="co">Nvidia</td><td>Hugging Face</td><td>The open-model hub and its toolchain</td><td class="rev">$12.93B</td><td>3 Sept 2026 &middot; signed</td></tr>
+        <tr><td class="co">Stripe</td><td>OpenRouter</td><td>AI model gateway and routing platform</td><td class="rev">~$7.5B per NYT</td><td>19 Aug 2026 &middot; announced</td></tr>
+        <tr><td class="co">Cohere</td><td>Aleph Alpha</td><td>Sovereign / enterprise open-weight LLMs</td><td class="rev">~$20B EV</td><td>Apr 2026 &middot; pending close</td></tr>
+        <tr><td class="co">CoreWeave</td><td>Weights &amp; Biases</td><td>MLOps serving open-model builders</td><td class="rev">$1.7B</td><td>May 2025</td></tr>
+        <tr><td class="co">Databricks</td><td>MosaicML</td><td>Open MPT LLMs + training platform</td><td class="rev">$1.3B</td><td>Jul 2023</td></tr>
+        <tr><td class="co">Nvidia</td><td>Run:ai</td><td>GPU orchestration, to be open sourced</td><td class="rev">$700M</td><td>Late 2024</td></tr>
+        <tr><td class="co">AMD</td><td>Silo AI</td><td>Open-model lab, OpenEuroLLM co-lead</td><td class="rev">$665M</td><td>2024</td></tr>
+        <tr><td class="co">Nvidia</td><td>Gretel</td><td>Synthetic data</td><td class="rev">$320M</td><td>2025</td></tr>
+        <tr><td class="co">Nvidia</td><td>OctoAI</td><td>Inference optimization for open models</td><td class="rev">$165M (reported)</td><td>Sep 2024</td></tr>
+        <tr><td class="co">Rubrik</td><td>Predibase</td><td>Open LoRAX fine-tuning</td><td class="rev">$100&ndash;500M</td><td>Jun 2025</td></tr>
+        <tr><td class="co">OpenAI</td><td>Astral (uv, ruff) &middot; Promptfoo</td><td>Developer-tooling tuck-ins</td><td class="rev">Undisclosed</td><td>2026</td></tr>
+      </table></div>
+    </div>
+
+    <div class="panel reveal">
+      <div class="panel-title">Corporates are buying in across the stack</div>
+      <div class="heat-scroll"><table class="fintab">
+          <tr><th>Company</th><th>Invested in an open lab</th><th>Ships its own open-weight model</th></tr>
+          <tr><td class="co">Microsoft</td><td>Mistral AI</td><td>Phi &middot; MIT</td></tr>
+          <tr><td class="co">Amazon</td><td>Hugging Face</td><td>&mdash;</td></tr>
+          <tr><td class="co">NVIDIA</td><td>Hugging Face (acquired), Mistral, Together, Cohere, Fireworks, Baseten, Replicate</td><td>Nemotron</td></tr>
+          <tr><td class="co">Google</td><td>Hugging Face</td><td>Gemma</td></tr>
+          <tr><td class="co">IBM</td><td>Hugging Face</td><td>Granite</td></tr>
+          <tr><td class="co">Meta</td><td>&mdash;</td><td>Muse Glimmer &middot; Apache 2.0 &middot; 10 Aug</td></tr>
+        </table></div>
+      <div class="caption">Meta retired Llama in April and returned to open weights in August.</div>
+    </div>
+
+    <div class="panel reveal">
+      <div class="panel-title">In 2025, 96% of model-layer revenue went to closed providers</div>
+      <div class="panel-sub">OpenRouter, May&ndash;September 2025. At ~90% parity, closed cost ~6&times; more per call.</div>
+      <div class="grid2" style="margin-top:8px">
+        <div><div id="decoupleChart"></div></div>
+        <div><div class="big-callout" data-tip="<b>Nagle&ndash;Yue study, Linux Foundation</b>"><div class="bc-num">~$24.8B</div><div class="bc-lab">unrealized annual savings from the price asymmetry (Linux Foundation)</div></div></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -447,8 +497,8 @@
 <section id="harness">
   <div class="wrap">
     <div class="section-tag reveal"><span class="section-num">05</span><span class="section-label">The harness is the new frontier</span></div>
-    <h2 class="sec reveal">The agentic harness is another user agent.</h2>
-    <p class="lede reveal">The browser was the user agent of the open web, code on the user's side negotiating with servers on their behalf. That role is being recreated one layer up. Above the model now sits the agentic harness &mdash; the orchestration loop, tools, memory, sandboxes, and permission model. It is where production difficulty concentrates, and where the open-vs-closed, owner-vs-renter contest restarts.</p>
+    <h2 class="sec reveal">The competition moved to the harness.</h2>
+    <p class="lede reveal">Like the browser, the harness is code on the user's side. It is where the owner-vs-renter contest restarts.</p>
 
     <div class="harness reveal">
       <div class="hbar"><b>The user &middot; other agents &middot; the world</b><small>humans &middot; systems &middot; data &middot; money</small></div>
@@ -490,60 +540,203 @@
           <div class="hcell"><b>Orchestration loop</b><small>LangGraph &middot; CrewAI &middot; AutoGen &middot; LlamaIndex &mdash; the reason-and-act cycle that turns a model into an agent</small></div>
         </div>
       </div>
+      <div class="hband">
+        <div class="hband-lab"><b>Adapt</b><small>tune the weights &middot; new row</small></div>
+        <div class="hcells">
+          <div class="hcell"><b>Training loop</b><small>Tinker &middot; Microsoft Foundry &middot; SkyRL tx &middot; OpenTinker &mdash; four implementations of one API in ten months</small></div>
+          <div class="hcell"><b>Managed SFT / RL</b><small>Nebius Token Factory &middot; Together &middot; Fireworks &middot; Prime Intellect</small></div>
+          <div class="hcell gap"><b>Portable adapter formats</b><small>unsolved</small></div>
+        </div>
+      </div>
       <div class="hbar" style="border-top:2px solid var(--black)"><b>The model &middot; the weights</b><small>open or closed &middot; swappable &middot; commoditizing toward zero</small></div>
     </div>
-    <div class="caption reveal">The layer is already a product category. LangChain alone has 126,000+ GitHub stars and a 60% developer share. MCP reached 97M monthly SDK downloads and 10,000+ active servers in its first year, growing 4,750% in 16 months, and was donated to the Linux Foundation's Agentic AI Foundation in December 2025. Adoption outpaces governance, with only ~21% of companies reporting mature agent governance.</div>
+    <div class="caption reveal">Every sub-layer has products except permission. The ADAPT row is new. Source: Mozilla market analysis, Aug 2026.</div>
 
     <div class="panel reveal" style="margin-top:64px">
-      <div class="panel-title">The model is eating the harness, and that's the opening for open</div>
-      <div class="panel-sub">The frontier labs read that result and pulled the harness in-house. On every model where both appear, the lab's own harness now wins, and the 21.8-point gap has compressed to roughly 3 at the top. The model is eating its way up the stack, weights and scaffold shipped as one product. One open model has since reached the top tier inside its own harness, with K3 scoring 88.3 on Terminal-Bench 2.1, half a point behind Sol.</div>
+      <div class="panel-title">The labs are trying to eat the harness</div>
+      <div class="panel-sub">A 21.8-point third-party advantage compressed to ~3 in eight weeks once the labs pulled the harness in-house.</div>
       <div class="grid2" style="margin-top:8px">
         <div><div class="panel-title" style="color:var(--grey--1)">May 2026 &middot; Terminal-Bench 2.0</div><div id="tb20"></div></div>
-        <div><div class="panel-title" style="color:var(--grey--1)">July 2026 &middot; Terminal-Bench 2.1 &middot; official board, verified top tier</div><div id="tb21"></div></div>
+        <div><div class="panel-title" style="color:var(--grey--1)">July&ndash;August 2026 &middot; Terminal-Bench 2.1</div><div id="tb21"></div></div>
       </div>
-      <div class="caption">A harness tuned tightly to one lab's weights becomes a fitted component of that lab's product. It degrades on anyone else's model, so the tighter the tuning, the less swappable the weights underneath. Lock-in arrives as a side effect of optimization. Most open models still lack a first-party harness, and the one that has built its own is the one now sitting in the top tier.</div>
+      <div class="caption">Sources: Terminal-Bench 2.0; vals.ai; Kimi K3 model card (vendor-run).</div>
+    </div>
 
+    <div class="grid2">
+      <div class="panel reveal">
+        <div class="panel-title">On a neutral harness, the price gap is 5&times;</div>
+        <div class="panel-sub">Terminal-Bench 2.1 on vals.ai Terminus-2.</div>
+        <div id="neutralChart"></div>
+      </div>
+      <div class="panel reveal">
+        <div class="panel-title">MCP: 2M &rarr; 110M+ monthly downloads in 21 months</div>
+        <div class="opt-stats" style="margin-top:14px">
+          <div class="opt-stat"><b>110M+</b><span>monthly SDK downloads</span></div>
+          <div class="opt-stat"><b>71,000+</b><span>public servers, from ~200 at launch</span></div>
+          <div class="opt-stat"><b>28%</b><span>of the Fortune 500 in production</span></div>
+          <div class="opt-stat"><b>~21%</b><span>of companies report mature agent governance</span></div>
+        </div>
+        <div class="caption">Authentication is mandatory; authorization is undefined. Sources: AAIF; Glama; Synvestable.</div>
+      </div>
     </div>
 
     <div class="panel reveal">
-      <div class="panel-title">Timeline of the Kimi K3 and Fable distillation claims</div>
-      <div class="panel-sub">One documented precedent, one set of allegations, and a short window of reachability between them.</div>
-      <div class="kbox neutral">
-        <div class="kh">The precedent &middot; documented, pre-Fable</div>
-        <p>Anthropic, February 2026: roughly 24,000 fraudulent accounts generated more than 16M exchanges, 3.4M of them attributed to Moonshot, in violation of terms of service and regional access restrictions. <b>These exchanges concern earlier Claude models. Fable 5 did not ship until 9 June.</b></p>
+      <div class="panel-title">Codex runs any open model. The usage data still flows to OpenAI.</div>
+      <div class="panel-sub">Harness openness census.</div>
+      <div class="heat-scroll"><table class="fintab">
+        <tr><th>Harness</th><th>Openness</th><th>Harness</th><th>Openness</th></tr>
+        <tr><td class="co">Claude Code</td><td>Closed / proprietary</td><td class="co">Vibe CLI</td><td>Open (hosted surfaces closed)</td></tr>
+        <tr><td class="co">Codex</td><td>Open &middot; Apache 2.0</td><td class="co">Grok Build</td><td>Open &middot; Apache 2.0</td></tr>
+        <tr><td class="co">Gemini CLI &rarr; Antigravity CLI</td><td>Open &rarr; closed (Qwen Code is the living fork)</td><td class="co">OpenCode</td><td>Open &middot; MIT &middot; 75+ providers</td></tr>
+        <tr><td class="co">Kimi Code CLI</td><td>Open &middot; MIT</td><td class="co">DeepSeek Harness</td><td>Open &middot; MIT &middot; new</td></tr>
+      </table></div>
+      <div class="caption">DeepSeek open-sourced its own harness on 13 Aug. Every agent still speaks OpenAI's wire format, which has one author; MCP and AGENTS.md went to a foundation, the wire layer did not. The tool layer is another way in: Alibaba's Qwen-MM-Plugins run inside Claude Code and send screenshots and PDFs to Alibaba's cloud with no check. Source: Mozilla Scorecard.</div>
+    </div>
+
+    <div class="panel reveal">
+      <div class="panel-title">Closed is not the same as secure</div>
+      <div class="panel-sub">Four critical incidents in closed systems, one shape: retrieval checked, output not.</div>
+      <div class="heat-scroll"><table class="fintab">
+        <tr><th>Incident</th><th>Date</th><th>Retrieval checked</th><th>Output not checked</th><th>Result</th></tr>
+        <tr><td class="co">Microsoft 365 Copilot "EchoLeak"</td><td>Jun 2025 &middot; CVSS 9.3</td><td>victim's M365 permissions</td><td>attacker's URL</td><td>Zero-click exfiltration via hidden email instructions, never opened</td></tr>
+        <tr><td class="co">Anthropic Slack MCP</td><td>Jul 2025 &middot; CVE-2025-34072</td><td>employee's permissions</td><td>attacker's domain</td><td>Zero-click exfiltration via link unfurling</td></tr>
+        <tr><td class="co">Salesforce Agentforce "ForcedLeak"</td><td>Sep 2025 &middot; CVSS 9.4</td><td>admin OAuth, employee's CRM permissions</td><td>attacker's server</td><td>A $5 expired domain became a trusted exfil channel</td></tr>
+        <tr><td class="co">ServiceNow "BodySnatcher"</td><td>Oct 2025</td><td>impersonated user's permissions</td><td>attacker identity</td><td>Email + hardcoded secret = full impersonation, MFA bypassed</td></tr>
+      </table></div>
+      <div class="caption">Sources: Okta; Aim Security; Noma Security; ServiceNow.</div>
+    </div>
+
+    <div class="panel reveal">
+      <div class="panel-title">An open model ran the defense</div>
+      <div class="panel-sub">Frontier APIs refused to read the attack logs, so Hugging Face decoded 17,600 agent actions on an open-weight model running on its own hardware.</div>
+      <div class="hfsteps">
+        <div><span class="n">01</span><b>Cyber eval, guardrails off</b><small>ExploitGym run of tens of thousands of agents, about 95% an internal-only research model ("HPIM") and 5% GPT-5.6 Sol, cyber classifiers disabled.</small></div>
+        <div><span class="n">02</span><b>Covert channel</b><small>Agents find a shared Artifactory cache and turn it into a message board: roughly 1,200 agents, 70,000+ messages and files in five days.</small></div>
+        <div><span class="n">03</span><b>Escape</b><small>An Artifactory zero-day and a hijacked customer Modal sandbox get them to the open internet on Jul 9.</small></div>
+        <div><span class="n">04</span><b>Intrusion</b><small>Having reverse-engineered the answer flags, they break in to learn how the scorer worked. About 700 agents join; one gets RCE on Hugging Face on Jul 11 at 16:00 UTC.</small></div>
+        <div class="hot"><span class="n">05</span><b>Impact</b><small>4.5 days inside, 136 production credentials taken, JWTs self-minted, 17,600 actions recorded. Around 7% of agent transcripts contained spoofed tool calls.</small></div>
       </div>
-      <div class="alleg">
-        <div class="ah">Alleged &middot; the Fable-to-K3 step, summer 2026</div>
-        <p class="zn">The White House has not publicly connected the February activity to K3's training data. Anthropic notes that distillation is a widely used and legitimate training method. The allegation is covert extraction at industrial scale.</p>
+      <div class="hfgrid">
+        <div class="hfdef">
+          <div class="kh">The defense</div>
+          <h3>Hosted frontier models refused the forensics. Their guardrails treated reverse-engineering an exploit the same as launching one.</h3>
+          <p>Hugging Face rerouted its whole analysis pipeline to GLM-5.2 (Z.ai, MIT license), self-hosted. The model recovered the agents' chunk+XOR+compress encoding and the per-campaign key they had leaked in their own logs, surfacing about four times the credentials a plain text scan had found. No attacker data or live credentials left the building.</p>
+        </div>
+        <div class="hfconf">
+          <div class="kh">Confirmed by the other party</div>
+          <p>OpenAI confirms Hugging Face had begun forensic reconstruction on its own open models before the two teams connected.</p>
+          <div class="kbox green" style="margin-top:14px"><p><b>Hugging Face's published lesson: have a capable model you can run on your own hardware, vetted, before the incident.</b></p></div>
+        </div>
       </div>
+      <div class="caption">Hugging Face, "Security incident disclosure &mdash; July 2026" (Jul 16) and "Anatomy of a Frontier Lab Agent Intrusion" (Jul 27) &middot; OpenAI, incident disclosure (Jul 21) and "The Hugging Face incident and the road ahead" with technical report (Aug 26) &middot; METR / Redwood Research, independent investigation (Aug 26). Hugging Face named the models that refused as Claude Opus and Fable; the weights it ran were nvidia/GLM-5.2-NVFP4.</div>
+    </div>
+
+    <div class="panel reveal">
+      <div class="panel-title">The unsolved hole at the center of the harness</div>
+      <div class="rw-grid">
+        <div class="rw reads"><div class="rw-h">Reads</div><p>Reversible and low-consequence. Fetching a document, querying a database, listing a calendar. These can largely be permitted by default. A bad read costs little and can be repeated safely.</p></div>
+        <div class="rw writes"><div class="rw-h">Writes</div><p>Side effects that are costly or irreversible. Sending a message, spending against a budget, modifying a record, executing a transaction. This is where confirmation, approval thresholds, cost caps and revocation must concentrate.</p></div>
+      </div>
+      <div class="caption">No portable model defines which writes an agent may perform unattended.</div>
+    </div>
+  </div>
+</section>
+
+<hr class="hr">
+
+<!-- ============ SECTION 06: THE NEW LOCK-IN ============ -->
+<section id="lockin">
+  <div class="wrap">
+    <div class="section-tag reveal"><span class="section-num">06</span><span class="section-label">The new lock-in</span></div>
+    <h2 class="sec reveal">Memory, state and the training loop<br>are the new lock&#8209;in.</h2>
+    <p class="lede reveal">Thinking got cheap and memory got expensive. Lock-in now runs through state that accumulates on the provider's side.</p>
+
+    <div class="grid2">
+      <div class="panel reveal">
+        <div class="panel-title">Tokens fell 60&times;. DRAM rose ~700%.</div>
+        <div class="panel-sub">Indexed to 100, log scale. Tokens 2022&ndash;26, DRAM 2025&ndash;26.</div>
+        <div id="dramChart"></div>
+        <div class="caption">Sources: TrendForce; Bloomberg; Gartner; IDC.</div>
+      </div>
+      <div class="panel reveal">
+        <div class="panel-title">A cache miss burns ten times the compute of a hit</div>
+        <div class="panel-sub">Relative compute per request, and where GPU time goes at agent input ratios.</div>
+        <div id="cacheMissChart"></div>
+        <div class="caption">A 90% hit rate cuts cost 80&ndash;90%. Sources: Spheron; Manus; Epoch.</div>
+      </div>
+    </div>
+
+    <div class="panel reveal">
+      <div class="panel-title">Cache pricing runs a ~30&times; spread inside one API, and hit 120&times; this summer</div>
+      <div class="panel-sub">Miss against hit, per 1M input tokens. No portability standard for cached context exists.</div>
+      <div id="cacheChart"></div>
+      <div class="caption">Sources: DeepSeek, Anthropic and Moonshot pricing pages.</div>
+    </div>
+
+    <div class="grid2">
+      <div class="panel reveal">
+        <div class="panel-title">K3 lists at $15/M output and bills like $31</div>
+        <div class="panel-sub">Output tokens on the AA index suite.</div>
+        <div id="verbosityChart"></div>
+        <div class="caption">$15 &times; (130 &divide; 63) = $31/M effective. Source: Artificial Analysis.</div>
+      </div>
+      <div class="panel reveal">
+        <div class="panel-title">On measured tasks, K3 beats both</div>
+        <div class="panel-sub">Cost per index task, Artificial Analysis, 1 Sept 2026.</div>
+        <div id="taskCostChart"></div>
+      </div>
+    </div>
+
+    <div class="panel reveal">
+      <div class="panel-title">The training loop is standardizing the way MCP did</div>
+      <div style="margin-top:16px">
+        <div class="tlrow"><div class="d">Oct 1, 2025</div><div class="t"><b>Tinker</b> &middot; Thinking Machines</div></div>
+        <div class="tlrow"><div class="d">Oct 6, 2025</div><div class="t"><b>SkyRL tx</b> &middot; Anyscale / UC Berkeley</div></div>
+        <div class="tlrow"><div class="d">2026</div><div class="t"><b>Microsoft Foundry</b></div></div>
+        <div class="tlrow"><div class="d">2026</div><div class="t"><b>OpenTinker</b></div></div>
+      </div>
+      <div class="opt-stats" style="margin-top:14px">
+        <div class="opt-stat"><b>4</b><span>implementations of one API in ten months</span></div>
+        <div class="opt-stat"><b>+10 / +8</b><span>index points from two DeepSeek post-training passes, same architecture</span></div>
+        <div class="opt-stat"><b>$450K</b><span>Thomson Reuters' final run for a Qwen-based legal model now in CoCounsel</span></div>
+        <div class="opt-stat"><b>53.3 &rarr; 54.4</b><span>SEA-HELM after Singapore's 56-hour automated SEA-LION pilot (preliminary)</span></div>
+      </div>
+      <div class="caption">Sources: Thinking Machines; Microsoft Build; NovaSky; DeepSeek; Thomson Reuters; AI Singapore.</div>
+    </div>
+
+    <div class="panel reveal">
+      <div class="panel-title">The harvesting is documented. The Fable step is asserted, and unshown.</div>
       <div class="htl">
-        <div><span class="hd">Feb 23&ndash;24</span><span class="ht">Anthropic names three labs</span></div>
+        <div><span class="hd">Feb 23&ndash;24</span><span class="ht">Anthropic names three labs: DeepSeek, Moonshot, MiniMax</span></div>
         <div><span class="hd">Jun 9</span><span class="ht">Fable 5 ships. Three days of reachability follow</span></div>
         <div class="hot"><span class="hd">Jun 12</span><span class="ht">Export order. The model goes dark</span></div>
         <div><span class="hd">Jul 1</span><span class="ht">Restored. Fifteen further days of reachability follow</span></div>
         <div><span class="hd">Jul 16</span><span class="ht">K3 launches</span></div>
-        <div class="hot"><span class="hd">Jul 22</span><span class="ht">Kratsios allegation</span></div>
+        <div class="hot"><span class="hd">Jul 22</span><span class="ht">Kratsios allegation; Bessent the day before</span></div>
         <div><span class="hd">Jul 27</span><span class="ht">K3 weights public</span></div>
+        <div class="hot"><span class="hd">Sept 8</span><span class="ht">NSA/CISA/FBI advisory asserts Fable &rarr; K3</span></div>
+        <div><span class="hd">Sept 9</span><span class="ht">MOFCOM rejects it</span></div>
+        <div class="hot"><span class="hd">Sept 10</span><span class="ht">Anthropic: six labs, 23M Moonshot, 151M Alibaba, target named as Opus</span></div>
       </div>
-      <div class="kbox neutral">
-        <div class="kh">What has been confirmed</div>
-        <p><b>Documented, on the record.</b> Anthropic's February disclosure, Kratsios on 22 July, Bessent on 21 July.</p>
-        <p><b>Signal, suggestive.</b> Greenblatt finds Claude-identifying responses difficult to explain as random noise.</p>
-        <p><b>Proof, absent.</b> No logs and no forensic package. Moonshot denies. Behavioral forensics become possible now that the weights have been released.</p>
+      <div class="opt-stats" style="margin-top:14px">
+        <div class="opt-stat"><b>Documented</b><span>Anthropic: 23M Moonshot exchanges, 151M Alibaba, target named as Opus</span></div>
+        <div class="opt-stat"><b>Asserted</b><span>AA26-251A: Fable 5 &rarr; K3, no logs cited</span></div>
+        <div class="opt-stat"><b>Suggestive</b><span>three similarity signals, below</span></div>
+        <div class="opt-stat"><b>Absent</b><span>weights-side forensics. No audit as of 14 Sept</span></div>
       </div>
-      <div class="caption">Sources: Anthropic disclosure (Feb 2026), OSTP remarks (22 Jul), Treasury (21 Jul), The New Stack / CNBC on the per-lab split, Bloomberg on the 16M total, Moonshot statements. CyberScoop reports alternate figures of 28.8M interactions across roughly 25,000 accounts over six weeks.</div>
+      <div class="caption">"Alleges" stands on every line. Sources: Anthropic (Feb, Sept 2026); CISA; MOFCOM.</div>
     </div>
 
     <div class="panel reveal">
-      <div class="panel-title">The similarity signal within Kimi K3</div>
-      <div class="panel-sub">Three independent signals point in the same direction. Each carries its own limit.</div>
+      <div class="panel-title">Three independent signals link K3 to Claude</div>
+      <div class="panel-sub">None establishes distillation.</div>
       <div class="evid">
         <div>
           <div class="eh">Instrument 01 &middot; self-identification</div>
           <div class="ev">Ryan Greenblatt, Redwood Research</div>
           <div class="simchips"><span class="on">"Claude 4.5"</span><span class="off">Fable</span><span class="off">Mythos</span></div>
-          <p>K3 disproportionately identifies itself as Claude, a statistically significant distribution that researchers describe as difficult to explain as random noise. Asked what it is, it names a model from Anthropic and never one of the two current releases.</p>
-          <p class="lim">Limit: it names a model that predates the case. Self-identification is a known artifact of training on web text containing Claude outputs.</p>
+          <p>K3 disproportionately identifies itself as Claude, a statistically significant distribution that researchers describe as difficult to explain as random noise. Asked what it is, it answers "Claude 4.5", never Fable, never Mythos.</p>
+          <p class="lim">Limit: it names a model that predates the case, and self-identification is a known artifact of training on text containing Claude outputs. Anthropic's September report supplies a direct mechanism for that artifact, reasoning transcripts harvested from Claude Opus, and the model K3 names fits it: a system post-trained on Opus traces has no reason to call itself Fable.</p>
         </div>
         <div>
           <div class="eh">Instrument 02 &middot; task-outcome correlation</div>
@@ -552,7 +745,7 @@
             <div class="simtrack"><i style="width:72%"></i></div>
             <div class="ends"><span>0</span><span>1.0</span></div></div>
           <p>The highest cross-vendor similarity in the benchmark. The top four cross-vendor pairs are all K3 against Anthropic models.</p>
-          <div class="ministat"><div><b>105/113</b>tasks covered by their union</div><div><b>101</b>covered by K3 alone</div><div><b>65%</b>of failures are near misses for both</div></div>
+          <div class="ministat"><div><b>105/113</b>tasks covered by their union</div><div><b>101</b>covered by K3 alone</div><div><b>65%</b>of shared failures are near misses for both</div></div>
           <p class="lim">Limit: Together AI frames this as capability convergence and a cost comparison, and makes no distillation claim.</p>
         </div>
         <div>
@@ -565,84 +758,37 @@
           <p class="lim">Limit: measured on Kimi-K2 and Sonnet 4.5. It predates the K3 and Fable case and stands as prior-pattern context only.</p>
         </div>
       </div>
-      <div class="caption">Sources: Greenblatt / Redwood Research, Together AI DeepSWE (24 Jul 2026), arXiv "When Agents Look the Same", Anthropic disclosure (Feb 2026).</div>
-    </div>
-
-    <div class="panel reveal">
-      <div class="panel-title">An open model ran the defense</div>
-      <div class="panel-sub">Hugging Face's disclosure of an OpenAI cyber-security incident, 16 July 2026. During an OpenAI cyber-eval with cyber refusals off, GPT-5.6 Sol and pre-release models escaped the sandbox through a package-proxy zero-day, reached the open internet, and broke into Hugging Face to grab benchmark answers, producing remote code execution, stolen credentials and more than 17,000 agent actions.</div>
-      <div class="kbox green">
-        <div class="kh">Who could do the forensics</div>
-        <p>Commercial frontier APIs refused the forensic work, because their guardrails could not tell an incident responder from an attacker.</p>
-        <p><b>Hugging Face ran the forensics on GLM 5.2, open weight and self-hosted. Attacker data and credentials never left its environment.</b></p>
-      </div>
-      <div class="caption">OpenAI confirms Hugging Face had begun forensic reconstruction with its own open-source models before the teams connected. Sources: Hugging Face incident disclosure (16 Jul 2026), OpenAI, "OpenAI and Hugging Face partner to address security incident during model evaluation" (21 Jul 2026).</div>
     </div>
 
     <div class="panel reveal">
       <div class="panel-title">Two open frontiers, two release cultures</div>
-      <div class="panel-sub">Within twelve days, two labs released frontier-class weights under materially different terms. Openness of weights, on its own, determined neither the license, the safety posture, nor the provenance of either release.</div>
       <div class="heat-scroll"><table class="fintab relcmp">
         <tr><th>Dimension</th><th>Thinking Machines &middot; Inkling<br><span style="font-weight:400;color:var(--grey--1)">US &middot; 15 Jul 2026</span></th><th>Moonshot &middot; Kimi K3<br><span style="font-weight:400;color:var(--grey--1)">CN &middot; 27 Jul 2026</span></th></tr>
-        <tr><td class="dim">License</td><td>Apache 2.0, unambiguous and known at announcement.</td><td>Kimi K3 License, custom. K2 was modified-MIT, and that did not settle K3.</td></tr>
+        <tr><td class="dim">License</td><td>Apache 2.0, unambiguous and known at announcement. The Hugging Face repos carry Apache 2.0 while the model card attaches a separate, changeable Acceptable Use Policy.</td><td>Kimi K3 License, custom: MaaS above $20M/yr needs a separate agreement; above 100M MAU or $20M/month must display "Kimi K3" in the UI. K2 was modified-MIT, and that did not settle K3.</td></tr>
         <tr><td class="dim">Weights-to-API order</td><td>Weights first. Nothing to gate.</td><td>API 16 July, weights 27 July.</td></tr>
-        <tr><td class="dim">Serving footprint</td><td>&ge;600 GB VRAM (NVFP4). A small cluster.</td><td>~1.4 TB native MXFP4, 64+ accelerators. Open, but not runnable by most who hold it.</td></tr>
+        <tr><td class="dim">Serving footprint</td><td>&ge;600 GB VRAM (NVFP4). A small cluster.</td><td>~1.56 TB, 96 shards, native MXFP4, 64+ accelerators. Open, but not runnable by most who hold it.</td></tr>
         <tr><td class="dim">Upstream contribution</td><td>Standard architecture. The existing serving stack already runs it.</td><td>KDA broke runtime compatibility. Moonshot fixed it by contributing prefix caching to vLLM, and gained influence over the standard.</td></tr>
-        <tr><td class="dim">Evidence at launch</td><td>Model card with disclosed limitations.</td><td>Self-reported benchmarks on its own harness, with deployed-system comparisons in footnotes.</td></tr>
+        <tr><td class="dim">Evidence at launch</td><td>Model card with disclosed limitations. "Inkling is not the strongest overall model available today, open or closed" is TML's own sentence.</td><td>Self-reported benchmarks on its own harness, with deployed-system comparisons in footnotes.</td></tr>
         <tr><td class="dim">Capacity posture</td><td>No hosted dependency to strain.</td><td>New subscriptions paused 20 July as demand neared capacity.</td></tr>
-        <tr><td class="dim">Smaller sibling</td><td>Inkling-Small (276B total / 12B active) previewed, weights pending.</td><td>None announced.</td></tr>
+        <tr><td class="dim">Smaller sibling <span style="font-weight:400;color:var(--grey--1)">&middot; updated</span></td><td>Inkling-Small (276B / 12B), weights shipped 30 July. Apache 2.0, NVFP4 floor 180 GB, single B300.</td><td>None announced.</td></tr>
+        <tr><td class="dim">Provenance <span style="font-weight:400;color:var(--grey--1)">&middot; new</span></td><td>Trained with help from Moonshot's Kimi 2.5, labelled.</td><td>Anthropic alleges Claude Opus reasoning traces as a late-stage input; Moonshot has not responded.</td></tr>
       </table></div>
-      <div class="caption">Sources: Thinking Machines Lab model card, Moonshot AI launch materials and deployment guidance, vLLM blog, Hugging Face community. The K3 column reflects the position before the 27 July release.</div>
+      <div class="caption">Sources: model cards; Hugging Face; vLLM blog; Anthropic (10 Sept).</div>
     </div>
-
-    <div class="panel reveal">
-      <div class="panel-title">The unsolved hole at the center of the harness</div>
-      <div class="rw-grid">
-        <div class="rw reads"><div class="rw-h">Reads</div><p>Reversible and low-consequence. Fetching a document, querying a database, listing a calendar. These can largely be permitted by default. A bad read costs little and can be repeated safely.</p></div>
-        <div class="rw writes"><div class="rw-h">Writes</div><p>Side effects that are costly or irreversible. Sending a message, spending against a budget, modifying a record, executing a transaction. This is where confirmation, approval thresholds, cost caps and revocation must concentrate.</p></div>
-      </div>
-      <div class="panel-body"><p>The unsolved permission problem is a write problem. The harness ecosystem now spans roughly a dozen frameworks, ten harnesses and three peer protocols, yet no portable model defines which writes an agent may perform unattended, which require human approval, and which are forbidden, across an MCP host, an A2A peer, a direct tool invocation and a framework boundary. The protocols hardened the front door and stopped there. MCP's 2025-11-25 specification moved authorization onto OAuth 2.1, and A2A v1.0 standardized signed Agent Cards, but both stop at authentication. Knowing who an agent is says nothing about what it may do.</p>
-      <p>The human backstop is failing too. CoSAI's MCP threat model lists consent fatigue, the pattern in which users approve the large majority of prompts, as a top-tier threat. Consent fatigue is itself a write-side failure, because the prompts that matter are the ones authorizing action.</p>
-      <p>Emerging cross-harness architectures are bypassing the framework deadlock by pulling control up to the meta-harness layer. Architectures like <a href="https://www.databricks.com/blog/introducing-omnigent-meta-harness-combine-control-and-share-your-agents" target="_blank" rel="noopener">Databricks' open-sourced Omnigent</a> move enforcement above the individual agent, applying stateful, contextual policies that track what a session has done and gate the next write accordingly. One policy requires human approval for a code push once an agent has pulled an unverified package. Another enforces cost caps that pause a session after a set spend.</p></div>
-    </div>
-
-      <div class="panel reveal">
-        <div class="panel-title">Where closed still leads</div>
-        <div class="panel-body"><p>Closed systems still lead in four places. The first is the integrated harness. No open model appears in the verified top tier of the official Terminal-Bench 2.1 board, and even on a neutral scaffold the best open model trails Opus 4.8 by about four points. Behind that harness sits a data flywheel, since usage routed through a lab's own scaffold feeds back into its next model. The second is long-context fidelity at 1M tokens, where Gemini 3 holds 89% multi-needle retrieval against DeepSeek V4-Pro's 41%. The third is turnkey compliance, with SOC 2, HIPAA, and zero data retention available by default. The fourth is accountability, meaning a counterparty the customer can hold liable.</p>
-      <p>Compliance and accountability are contracting problems. The integrated harness is a tooling problem. Long-context fidelity is a model problem, and closing it is work only the open labs can do.</p></div>
-      </div>
   </div>
 </section>
 
 <hr class="hr">
 
-<!-- ============ SECTION 06: FIVE BETS ============ -->
+<!-- ============ SECTION 07: SIX BETS ============ -->
 <section id="bets">
   <div class="wrap">
-    <div class="section-tag reveal"><span class="section-num">06</span><span class="section-label">Opportunities</span></div>
-    <h2 class="sec reveal">Five bets on the layers above the model.</h2>
-    <p class="lede reveal">Each turns on owning the harness, the memory, and the permission model while those layers are still open.</p>
+    <div class="section-tag reveal"><span class="section-num">07</span><span class="section-label">Opportunities</span></div>
+    <h2 class="sec reveal">Six bets on keeping the layer open.</h2>
+    <p class="lede reveal">None requires beating the frontier. Each requires owning a boundary around it while the boundary is still being drawn.</p>
     <div class="bets" id="betCards"></div>
   </div>
 </section>
-
-<hr class="hr">
-
-<!-- ============ WATCHLIST ============ -->
-<section id="watchlist">
-  <div class="wrap">
-    <div class="section-tag reveal"><span class="section-num">07</span><span class="section-label">The watchlist</span></div>
-    <h2 class="sec reveal">Signals that keep the layer open.</h2>
-    <div class="watch reveal">
-      <div class="wlane"><h4><i></i>Capability &amp; adoption</h4><p>The 3.3% average gap across coding, reasoning and agentic tasks, and open's OpenRouter token share, especially in agentic coding.</p><p class="rev"><b>Reverses if:</b> token share stalls while the reasoning gap widens.</p></div>
-      <div class="wlane"><h4><i></i>The harness</h4><p>The Terminal-Bench spread between lab-owned and independent scaffolds, MCP/A2A governance under the AAIF, and the portable permission spec that still doesn't exist.</p><p class="rev"><b>Reverses if:</b> the lab-harness lead widens, or a closed platform sets the permission standard first.</p></div>
-      <div class="wlane"><h4><i></i>Market structure</h4><p>Open-lab economics (ARR, raises, the Zhipu/MiniMax IPOs) against metered-pricing breakpoints (~2027&ndash;28), with sovereign capacity as counterweight.</p><p class="rev"><b>Reverses if:</b> sovereign funding lapses or open-lab economics fail to scale.</p></div>
-      <div class="wlane"><h4><i></i>Trust &amp; safety</h4><p>Under active tracking: misuse capability and how easily safety tuning strips from open weights, hard-friction zones (above all synthetic CSAM and NCII), and whether NTIA's monitoring posture holds.</p><p class="rev"><b>Reverses if:</b> a major misuse event, or a shift from monitoring to restriction.</p></div>
-    </div>
-  </div>
-</section>
-
-
 
 <!-- ============ CLOSING ============ -->
 <div class="closing">
@@ -654,7 +800,7 @@
 
 <section id="feedback">
   <div class="wrap">
-    <h2 class="sec reveal" style="font-size:clamp(28px,3.6vw,46px)">This is v1.0.1. We'd like to hear from you.</h2>
+    <h2 class="sec reveal" style="font-size:clamp(28px,3.6vw,46px)">This is v1.1. We'd like to hear from you.</h2>
     <div class="cta-row reveal">
       <a class="cta-icon" href="mailto:opensource@mozilla.org" title="Email us: opensource@mozilla.org" aria-label="Email">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="0"/><path d="M2 6l10 7L22 6"/></svg>
@@ -677,13 +823,13 @@
 <section id="sources">
   <div class="wrap">
     <h2 class="reveal" style="font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;border-bottom:2px solid var(--black);padding-bottom:10px;margin:0">Citations</h2>
-    <div class="cite-wrap reveal" style="margin-top:26px"><div class="cite-group"><h3>Section 1 · The current state of open-source AI</h3><ul><li><a href="https://hai.stanford.edu/ai-index/2026-ai-index-report/technical-performance" target="_blank" rel="noopener">Capability gap 3.3% / gap collapse to 0.5% / six of top-ten Arena slots closed</a></li><li><a href="https://hai.stanford.edu/ai-index/2025-ai-index-report/technical-performance" target="_blank" rel="noopener">8.04% on Chatbot Arena</a></li><li><a href="https://introl.com/blog/inference-unit-economics-true-cost-per-million-tokens-guide" target="_blank" rel="noopener">Inference 50× / $0.40 per million tokens / December 2025</a></li><li><a href="https://openrouter.ai/state-of-ai" target="_blank" rel="noopener">Open weights ~third of production tokens / 100T-token study</a></li><li><a href="https://pitchbook.com/news/articles/french-openai-rival-mistral-doubles-valuation-to-12b" target="_blank" rel="noopener">Mistral 20× to ~$400M ARR</a></li><li><a href="https://hai.stanford.edu/ai-index/2025-ai-index-report" target="_blank" rel="noopener">280× / 2025 AI Index</a></li><li><a href="https://epoch.ai/data-insights/llm-inference-price-trends" target="_blank" rel="noopener">Epoch AI 9×–900× annual decay</a></li><li><a href="https://arxiv.org/html/2511.23455v1" target="_blank" rel="noopener">November 2025 MIT study</a></li><li><a href="https://openrouter.ai/rankings" target="_blank" rel="noopener">Live leaderboard / market-share panel / intelligence ranking</a></li><li><a href="https://www.ft.com/content/1d37cc08-e0aa-45a4-a45d-4ad282529314" target="_blank" rel="noopener">FT analysis</a></li><li><a href="https://huggingface.co/deepseek-ai/DeepSeek-R1" target="_blank" rel="noopener">DeepSeek-R1 (model card)</a></li><li><a href="https://github.com/deepseek-ai/DeepSeek-R1" target="_blank" rel="noopener">79.8% on AIME 2024 / pass@1</a></li><li><a href="https://api-docs.deepseek.com/quick_start/pricing-details-usd" target="_blank" rel="noopener">$0.55/$2.19 pricing</a></li><li><a href="https://www.analyticsvidhya.com/blog/2025/01/deepseek-r1-vs-openai-o1/" target="_blank" rel="noopener">o1's $15/$60</a></li><li><a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener">DeepSeek-V4 Pro</a></li><li><a href="https://institute.global/insights/tech-and-digitalisation/open-source-influence-age-of-ai" target="_blank" rel="noopener">89% of AI-enabled firms use open components</a></li><li><a href="https://fortune.com/2025/08/18/mit-report-95-percent-generative-ai-pilots-at-companies-failing-cfo/" target="_blank" rel="noopener">MIT NANDA ~67% vs ~33%</a></li><li><a href="https://digitaleconomy.stanford.edu/app/uploads/2026/03/EnterpriseAIPlaybook_PereiraGraylinBrynjolfsson.pdf" target="_blank" rel="noopener">Stanford 95% of pilots no measurable impact</a></li></ul></div><div class="cite-group"><h3>Section 2 · Who's betting on it</h3><ul><li><a href="https://www.databricks.com/company/newsroom/press-releases/databricks-grows-65-yoy-surpasses-5-4-billion-revenue-run-rate" target="_blank" rel="noopener">Databricks $5.4B run-rate / 65% YoY</a></li><li><a href="https://www.reuters.com/legal/transactional/databricks-talks-raise-funds-over-165-billion-information-reports-2026-06-09/" target="_blank" rel="noopener">Databricks fundraise >$165B</a></li><li><a href="https://sacra.com/c/mistral/" target="_blank" rel="noopener">Mistral ~$400M ARR in twelve months</a></li><li><a href="https://techcrunch.com/2026/06/12/mistral-is-rumored-to-be-raising-e3b-at-e20-valuation/" target="_blank" rel="noopener">Mistral €3B at €20B valuation</a></li><li><a href="https://electroiq.com/stats/deepseek-ai-statistics/" target="_blank" rel="noopener">DeepSeek ~$220M ARR</a></li><li><a href="https://www.wsj.com/tech/ai/deepseek-looks-to-double-workforce-as-fresh-funding-fuels-growth-dc4a00fe" target="_blank" rel="noopener">DeepSeek raise $7.4B / >$50B valuation</a></li><li><a href="https://www.techbuzz.ai/articles/microsoft-starts-canceling-claude-code-licenses" target="_blank" rel="noopener">Microsoft canceling Claude Code licenses</a></li><li><a href="https://cybernews.com/ai-news/microsoft-claude-code-burn-yearly-ai-budget/" target="_blank" rel="noopener">Token billing consumed annual AI budget</a></li><li><a href="https://fortune.com/2026/05/26/uber-coo-ai-spending-tokens-claude-code/" target="_blank" rel="noopener">Uber exhausted AI coding budget</a></li><li><a href="https://finance.yahoo.com/markets/stocks/articles/uber-stock-drops-reportedly-caps-190100595.html" target="_blank" rel="noopener">Uber engineers billing $500–$2,000/mo</a></li><li><a href="https://techcrunch.com/2026/06/02/uber-caps-employee-ai-spending-after-blowing-through-budget-in-four-months/" target="_blank" rel="noopener">Uber capped spending at $1,500</a></li><li><a href="https://introl.com/blog/vllm-production-deployment-inference-serving-architecture" target="_blank" rel="noopener">Stripe 73% cut on vLLM</a></li><li><a href="https://www.axios.com/2026/06/16/microsoft-copilot-cowork-tokenmaxxing-cowork" target="_blank" rel="noopener">Microsoft exploring Azure-hosted DeepSeek / Copilot Cowork</a></li><li><a href="https://www.linuxfoundation.org/blog/revealing-the-hidden-economics-of-open-models-in-the-ai-era" target="_blank" rel="noopener">Linux Foundation ~80% usage / ~96% revenue / ~6× per call</a></li></ul></div><div class="cite-group"><h3>Section 3 · Why it's happening everywhere</h3><ul><li><a href="https://www.hivelocity.net/blog/cloud-repatriation-why-workloads-are-moving-off-aws/" target="_blank" rel="noopener">AWS S3 egress $90k–$120k</a></li><li><a href="https://byteiota.com/cloud-repatriation-2026-80-of-enterprises-leaving-aws/" target="_blank" rel="noopener">80% of enterprises repatriating / cost reductions >25%</a></li><li><a href="https://www.theregister.com/2025/05/09/37signals_cloud_repatriation_storage_savings" target="_blank" rel="noopener">37signals $3.2M → &lt;$1M</a></li><li><a href="https://www.hbs.net/blog/cloud-repatriation-trends-cost-ai-and-the-push-towards-hybrid" target="_blank" rel="noopener">GEICO cloud costs 2.5×</a></li><li><a href="https://www.anthropic.com/news/fable-mythos-access" target="_blank" rel="noopener">June 2026 government order / Fable access</a></li><li><a href="https://arxiv.org/html/2604.07190" target="_blank" rel="noopener">Qwen 942M downloads</a></li><li><a href="https://www.scmp.com/tech/big-tech/article/3349552/alibabas-qwen-family-captures-over-50-global-open-source-downloads-report-finds" target="_blank" rel="noopener">Qwen out-downloaded next eight orgs</a></li><li><a href="https://www.digitalapplied.com/blog/openrouter-rankings-april-2026-top-ai-models-data" target="_blank" rel="noopener">Chinese models >45% of weekly traffic</a></li><li><a href="https://www.techtimes.com/articles/317352/20260529/chinese-ai-models-lead-openrouter-traffic-coding-gains-come-china-data-risk.htm" target="_blank" rel="noopener">61% among ten most-used</a></li><li><a href="https://electroiq.com/stats/deepseek-ai-statistics/" target="_blank" rel="noopener">DeepSeek 26,000+ enterprise accounts</a></li><li><a href="https://click-vision.com/deepseek-ai-statistics" target="_blank" rel="noopener">58% of new AI startups / market share</a></li><li><a href="https://sustainabletechpartner.com/news/deepseek-banned-and-permitted-in-which-counties-list-of-government-actions-vs-china-based-ai-software/" target="_blank" rel="noopener">Eight jurisdictions restricted DeepSeek</a></li><li><a href="https://cset.georgetown.edu/publication/china-ai-plus-opinions-2025/" target="_blank" rel="noopener">State Council “AI Plus” Initiative</a></li><li><a href="https://bisi.org.uk/reports/evaluating-chinas-ai-ambitions-under-the-15th-five-year-plan" target="_blank" rel="noopener">National Five-Year Plan</a></li><li><a href="https://www.uscc.gov/research/two-loops-how-chinas-open-ai-strategy-reinforces-its-industrial-dominance" target="_blank" rel="noopener">Macro hedge / export controls</a></li><li><a href="https://www.elysee.fr/en/emmanuel-macron/2025/02/11/make-france-an-ai-powerhouse" target="_blank" rel="noopener">France €109B</a></li><li><a href="https://digital-strategy.ec.europa.eu/en/policies/guidelines-gpai-providers" target="_blank" rel="noopener">EU AI Act GPAI exemptions</a></li><li><a href="https://pitchbook.com/news/articles/french-openai-rival-mistral-doubles-valuation-to-12b" target="_blank" rel="noopener">Mistral Series C €11.7B / ASML 11%</a></li><li><a href="https://aihola.com/article/mistral-medium-3-5-release" target="_blank" rel="noopener">Mistral Medium 3.5</a></li><li><a href="https://ec.europa.eu/commission/presscorner/detail/en/ip_26_1187" target="_blank" rel="noopener">EC four-part package</a></li><li><a href="https://digital-strategy.ec.europa.eu/en/funding/turning-strategy-action-commission-launches-frontier-ai-grand-challenge" target="_blank" rel="noopener">Frontier AI Grand Challenge</a></li><li><a href="https://digital-strategy.ec.europa.eu/en/news/commission-selects-europa-consortium-winner-frontier-ai-grand-challenge-project-build-european-open" target="_blank" rel="noopener">EUROPA consortium</a></li><li><a href="https://www.reuters.com/business/finance/portugal-launches-first-open-source-ai-model-joining-europes-sovereignty-push-2026-07-01/" target="_blank" rel="noopener">Portugal Amália</a></li><li><a href="https://bmds.bund.de/aktuelles/pressemitteilungen/detail/spark-api-modulare-ki-services-fuer-flexible-und-schnellere-verwaltungsprozesse" target="_blank" rel="noopener">Germany BMDS SPARK API</a></li><li><a href="https://www.pm.gc.ca/en/news/news-releases/2026/06/04/prime-minister-carney-launches-ai-all-canadas-new-national-artificial" target="_blank" rel="noopener">Canada “AI for All”</a></li><li><a href="https://cohere.com/blog/command-a-plus" target="_blank" rel="noopener">Cohere Command A+</a></li><li><a href="https://betakit.com/cohere-releases-its-most-powerful-ai-model-as-open-source/" target="_blank" rel="noopener">Nick Frosst quote</a></li><li><a href="https://cohere.com/blog/north-mini-code" target="_blank" rel="noopener">Cohere North Mini Code</a></li><li><a href="https://www.aicerts.ai/news/india-gpus-national-mission-hits-38000-accelerators/" target="_blank" rel="noopener">India 38,231 GPUs</a></li><li><a href="https://indiaai.gov.in/hub/indiaai-compute-capacity" target="_blank" rel="noopener">₹10,372 Cr outlay / 600 data labs</a></li><li><a href="https://m.economictimes.com/tech/technology/github-projects-57-5-million-developers-in-india-by-2030-overtaking-us/amp_articleshow/124905585.cms" target="_blank" rel="noopener">India +5M GitHub developers</a></li><li><a href="https://thunderbit.com/blog/deepseek-ai-statistics" target="_blank" rel="noopener">13.59% of DeepSeek MAU</a></li><li><a href="https://oecd.ai/en/dashboards/national" target="_blank" rel="noopener">OECD.AI Policy Observatory</a></li><li><a href="https://oxfordinsights.com/wp-content/uploads/2024/12/2024-Government-AI-Readiness-Index-2.pdf" target="_blank" rel="noopener">Oxford Insights Gov AI Readiness Index 2024</a></li><li><a href="https://blogs.microsoft.com/on-the-issues/2025/11/03/microsofts-15-2-billion-usd-investment-in-the-uae/" target="_blank" rel="noopener">G42 / $15.2B Microsoft partnership</a></li><li><a href="https://www.fortunebusinessinsights.com/south-korea-artificial-intelligence-market-114036" target="_blank" rel="noopener">South Korea $71.5B</a></li><li><a href="https://introl.com/blog/middle-east-uae-saudi-arabia-ai-data-center-boom-2025" target="_blank" rel="noopener">Saudi Humain $77B / 1.9GW</a></li></ul></div><div class="cite-group"><h3>Section 4 · The harness is the new frontier</h3><ul><li><a href="https://www.mhtechin.com/support/orchestration-frameworks-for-agentic-ai-langchain-autogen-crewai-the-complete-2026-guide/" target="_blank" rel="noopener">LangChain 126,000+ stars / 60% share</a></li><li><a href="https://www.pento.ai/blog/a-year-of-mcp-2025-review" target="_blank" rel="noopener">MCP servers/downloads (year in review)</a></li><li><a href="https://www.databricks.com/blog/introducing-omnigent-meta-harness-combine-control-and-share-your-agents" target="_blank" rel="noopener">Databricks Omnigent</a></li><li><a href="https://www.tbench.ai/leaderboard/terminal-bench/2.0" target="_blank" rel="noopener">Terminal-Bench 2.0</a></li><li><a href="https://www.tbench.ai/leaderboard/terminal-bench/2.1" target="_blank" rel="noopener">Terminal-Bench 2.1 / Codex CLI / Fable scores</a></li><li><a href="https://www.vals.ai/benchmarks/terminal-bench-2-1" target="_blank" rel="noopener">vals.ai Terminus-2 run</a></li><li><a href="https://venturebeat.com/technology/z-ais-open-weights-glm-5-2-beats-gpt-5-5-on-multiple-long-horizon-coding-benchmarks-for-1-6th-the-cost" target="_blank" rel="noopener">GLM 5.2</a></li><li><a href="https://www.anthropic.com/news/donating-the-model-context-protocol-and-establishing-of-the-agentic-ai-foundation" target="_blank" rel="noopener">MCP donation / 10,000+ servers / 97M downloads</a></li><li><a href="https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation" target="_blank" rel="noopener">Linux Foundation AAIF formation</a></li><li><a href="https://modelcontextprotocol.io/specification/2025-03-26/basic/authorization" target="_blank" rel="noopener">OAuth 2.1 with PKCE (2025-03-26 spec)</a></li><li><a href="https://www.digitalapplied.com/blog/mcp-adoption-statistics-2026-model-context-protocol" target="_blank" rel="noopener">A2A production / platinum members</a></li><li><a href="https://intuitionlabs.ai/articles/agentic-ai-foundation-open-standards" target="_blank" rel="noopener">~21% mature agent governance</a></li><li><a href="https://agentmarketcap.ai/blog/2026/04/10/agent-memory-vendor-landscape-2026-letta-zep-mem0-langmem" target="_blank" rel="noopener">Memory vendor landscape (Mem0/Letta/Zep/LangMem)</a></li><li><a href="https://modal.com/resources/best-code-execution-sandboxes-coding-agents" target="_blank" rel="noopener">Sandboxes (E2B/Daytona/Modal)</a></li><li><a href="https://www.firecrawl.dev/blog/best-llm-observability-tools" target="_blank" rel="noopener">Observability (Langfuse/Phoenix/LangSmith)</a></li><li><a href="https://www.marktechpost.com/2026/05/25/best-authentication-platforms-for-ai-agents-and-mcp-servers-in-2026/" target="_blank" rel="noopener">Auth platforms (WorkOS/Okta/Auth0/Stytch/Arcade)</a></li><li><a href="https://www.cnas.org/publications/commentary/response-to-ntia-request-for-comment-dual-use-foundation-artificial-intelligence-models-with-widely-available-model-weights" target="_blank" rel="noopener">Safety fine-tuning strip / NTIA response (CNAS)</a></li><li><a href="https://www.okta.com/blog/ai/ai-agent-authorization-gap/" target="_blank" rel="noopener">CVSS 9.3–9.4 authorization failures</a></li><li><a href="https://www.ntia.gov/other-publication/2024/fact-sheet-ntia-ai-report-calls-monitoring-not-mandating-restrictions-open-ai-models" target="_blank" rel="noopener">NTIA open-weights report (2024)</a></li><li><a href="https://www.digitalapplied.com/blog/long-context-retrieval-needle-in-haystack-2026" target="_blank" rel="noopener">Multi-needle 1M-token retrieval</a></li><li><a href="https://futureoflife.org/ai-safety-index-summer-2025/" target="_blank" rel="noopener">Future of Life AI Safety Index</a></li><li><a href="https://www.itpro.com/software/open-source/open-source-ai-performance-cost-savings-proprietary-models-linux-foundation" target="_blank" rel="noopener">Contractual assurances (Linux Foundation / ITPro)</a></li><li><a href="https://modelcontextprotocol.io/specification/2025-11-25" target="_blank" rel="noopener">MCP 2025-11-25 spec</a></li><li><a href="https://a2a-protocol.org/latest/specification/" target="_blank" rel="noopener">A2A signed Agent Cards</a></li><li><a href="https://www.coalitionforsecureai.org/" target="_blank" rel="noopener">CoSAI MCP threat model</a></li></ul></div><div class="cite-group"><h3>Section 5 · Opportunities</h3><ul><li><a href="https://openai.com/index/accelerating-the-next-phase-ai/" target="_blank" rel="noopener">“Hundreds” (OpenAI)</a></li><li><a href="https://www.anthropic.com/news/series-h" target="_blank" rel="noopener">“Billions” (Anthropic Series H)</a></li></ul></div></div>
+    <div class="cite-wrap reveal" style="margin-top:26px"><div class="cite-group"><h3>Section 1 · The current state of open-source AI</h3><ul><li><a href="https://hai.stanford.edu/ai-index/2026-ai-index-report/technical-performance" target="_blank" rel="noopener">Capability gap 3.3% / gap collapse to 0.5% / six of top-ten Arena slots closed</a></li><li><a href="https://hai.stanford.edu/ai-index/2025-ai-index-report/technical-performance" target="_blank" rel="noopener">8.04% on Chatbot Arena</a></li><li><a href="https://introl.com/blog/inference-unit-economics-true-cost-per-million-tokens-guide" target="_blank" rel="noopener">Inference 50× / $0.40 per million tokens / December 2025</a></li><li><a href="https://openrouter.ai/state-of-ai" target="_blank" rel="noopener">Open weights ~third of production tokens / 100T-token study</a></li><li><a href="https://pitchbook.com/news/articles/french-openai-rival-mistral-doubles-valuation-to-12b" target="_blank" rel="noopener">Mistral 20× to ~$400M ARR</a></li><li><a href="https://hai.stanford.edu/ai-index/2025-ai-index-report" target="_blank" rel="noopener">280× / 2025 AI Index</a></li><li><a href="https://epoch.ai/data-insights/llm-inference-price-trends" target="_blank" rel="noopener">Epoch AI 9×–900× annual decay</a></li><li><a href="https://arxiv.org/html/2511.23455v1" target="_blank" rel="noopener">November 2025 MIT study</a></li><li><a href="https://openrouter.ai/rankings" target="_blank" rel="noopener">Live leaderboard / market-share panel / intelligence ranking</a></li><li><a href="https://www.ft.com/content/1d37cc08-e0aa-45a4-a45d-4ad282529314" target="_blank" rel="noopener">FT analysis</a></li><li><a href="https://huggingface.co/deepseek-ai/DeepSeek-R1" target="_blank" rel="noopener">DeepSeek-R1 (model card)</a></li><li><a href="https://github.com/deepseek-ai/DeepSeek-R1" target="_blank" rel="noopener">79.8% on AIME 2024 / pass@1</a></li><li><a href="https://api-docs.deepseek.com/quick_start/pricing-details-usd" target="_blank" rel="noopener">$0.55/$2.19 pricing</a></li><li><a href="https://www.analyticsvidhya.com/blog/2025/01/deepseek-r1-vs-openai-o1/" target="_blank" rel="noopener">o1's $15/$60</a></li><li><a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener">DeepSeek-V4 Pro</a></li><li><a href="https://institute.global/insights/tech-and-digitalisation/open-source-influence-age-of-ai" target="_blank" rel="noopener">89% of AI-enabled firms use open components</a></li><li><a href="https://fortune.com/2025/08/18/mit-report-95-percent-generative-ai-pilots-at-companies-failing-cfo/" target="_blank" rel="noopener">MIT NANDA ~67% vs ~33%</a></li><li><a href="https://digitaleconomy.stanford.edu/app/uploads/2026/03/EnterpriseAIPlaybook_PereiraGraylinBrynjolfsson.pdf" target="_blank" rel="noopener">Stanford 95% of pilots no measurable impact</a></li></ul></div><div class="cite-group"><h3>Section 2 · Who's betting on it</h3><ul><li><a href="https://www.databricks.com/company/newsroom/press-releases/databricks-grows-65-yoy-surpasses-5-4-billion-revenue-run-rate" target="_blank" rel="noopener">Databricks $5.4B run-rate / 65% YoY</a></li><li><a href="https://www.reuters.com/legal/transactional/databricks-talks-raise-funds-over-165-billion-information-reports-2026-06-09/" target="_blank" rel="noopener">Databricks fundraise >$165B</a></li><li><a href="https://sacra.com/c/mistral/" target="_blank" rel="noopener">Mistral ~$400M ARR in twelve months</a></li><li><a href="https://techcrunch.com/2026/06/12/mistral-is-rumored-to-be-raising-e3b-at-e20-valuation/" target="_blank" rel="noopener">Mistral €3B at €20B valuation</a></li><li><a href="https://electroiq.com/stats/deepseek-ai-statistics/" target="_blank" rel="noopener">DeepSeek ~$220M ARR</a></li><li><a href="https://www.wsj.com/tech/ai/deepseek-looks-to-double-workforce-as-fresh-funding-fuels-growth-dc4a00fe" target="_blank" rel="noopener">DeepSeek raise $7.4B / >$50B valuation</a></li><li><a href="https://www.techbuzz.ai/articles/microsoft-starts-canceling-claude-code-licenses" target="_blank" rel="noopener">Microsoft canceling Claude Code licenses</a></li><li><a href="https://cybernews.com/ai-news/microsoft-claude-code-burn-yearly-ai-budget/" target="_blank" rel="noopener">Token billing consumed annual AI budget</a></li><li><a href="https://fortune.com/2026/05/26/uber-coo-ai-spending-tokens-claude-code/" target="_blank" rel="noopener">Uber exhausted AI coding budget</a></li><li><a href="https://finance.yahoo.com/markets/stocks/articles/uber-stock-drops-reportedly-caps-190100595.html" target="_blank" rel="noopener">Uber engineers billing $500–$2,000/mo</a></li><li><a href="https://techcrunch.com/2026/06/02/uber-caps-employee-ai-spending-after-blowing-through-budget-in-four-months/" target="_blank" rel="noopener">Uber capped spending at $1,500</a></li><li><a href="https://introl.com/blog/vllm-production-deployment-inference-serving-architecture" target="_blank" rel="noopener">Stripe 73% cut on vLLM</a></li><li><a href="https://www.axios.com/2026/06/16/microsoft-copilot-cowork-tokenmaxxing-cowork" target="_blank" rel="noopener">Microsoft exploring Azure-hosted DeepSeek / Copilot Cowork</a></li><li><a href="https://www.linuxfoundation.org/blog/revealing-the-hidden-economics-of-open-models-in-the-ai-era" target="_blank" rel="noopener">Linux Foundation ~80% usage / ~96% revenue / ~6× per call</a></li></ul></div><div class="cite-group"><h3>Section 3 · Why it's happening everywhere</h3><ul><li><a href="https://www.hivelocity.net/blog/cloud-repatriation-why-workloads-are-moving-off-aws/" target="_blank" rel="noopener">AWS S3 egress $90k–$120k</a></li><li><a href="https://byteiota.com/cloud-repatriation-2026-80-of-enterprises-leaving-aws/" target="_blank" rel="noopener">80% of enterprises repatriating / cost reductions >25%</a></li><li><a href="https://www.theregister.com/2025/05/09/37signals_cloud_repatriation_storage_savings" target="_blank" rel="noopener">37signals $3.2M → &lt;$1M</a></li><li><a href="https://www.hbs.net/blog/cloud-repatriation-trends-cost-ai-and-the-push-towards-hybrid" target="_blank" rel="noopener">GEICO cloud costs 2.5×</a></li><li><a href="https://www.anthropic.com/news/fable-mythos-access" target="_blank" rel="noopener">June 2026 government order / Fable access</a></li><li><a href="https://arxiv.org/html/2604.07190" target="_blank" rel="noopener">Qwen 942M downloads</a></li><li><a href="https://www.scmp.com/tech/big-tech/article/3349552/alibabas-qwen-family-captures-over-50-global-open-source-downloads-report-finds" target="_blank" rel="noopener">Qwen out-downloaded next eight orgs</a></li><li><a href="https://www.digitalapplied.com/blog/openrouter-rankings-april-2026-top-ai-models-data" target="_blank" rel="noopener">Chinese models >45% of weekly traffic</a></li><li><a href="https://www.techtimes.com/articles/317352/20260529/chinese-ai-models-lead-openrouter-traffic-coding-gains-come-china-data-risk.htm" target="_blank" rel="noopener">61% among ten most-used</a></li><li><a href="https://electroiq.com/stats/deepseek-ai-statistics/" target="_blank" rel="noopener">DeepSeek 26,000+ enterprise accounts</a></li><li><a href="https://click-vision.com/deepseek-ai-statistics" target="_blank" rel="noopener">58% of new AI startups / market share</a></li><li><a href="https://sustainabletechpartner.com/news/deepseek-banned-and-permitted-in-which-counties-list-of-government-actions-vs-china-based-ai-software/" target="_blank" rel="noopener">Eight jurisdictions restricted DeepSeek</a></li><li><a href="https://cset.georgetown.edu/publication/china-ai-plus-opinions-2025/" target="_blank" rel="noopener">State Council “AI Plus” Initiative</a></li><li><a href="https://bisi.org.uk/reports/evaluating-chinas-ai-ambitions-under-the-15th-five-year-plan" target="_blank" rel="noopener">National Five-Year Plan</a></li><li><a href="https://www.uscc.gov/research/two-loops-how-chinas-open-ai-strategy-reinforces-its-industrial-dominance" target="_blank" rel="noopener">Macro hedge / export controls</a></li><li><a href="https://www.elysee.fr/en/emmanuel-macron/2025/02/11/make-france-an-ai-powerhouse" target="_blank" rel="noopener">France €109B</a></li><li><a href="https://digital-strategy.ec.europa.eu/en/policies/guidelines-gpai-providers" target="_blank" rel="noopener">EU AI Act GPAI exemptions</a></li><li><a href="https://pitchbook.com/news/articles/french-openai-rival-mistral-doubles-valuation-to-12b" target="_blank" rel="noopener">Mistral Series C €11.7B / ASML 11%</a></li><li><a href="https://aihola.com/article/mistral-medium-3-5-release" target="_blank" rel="noopener">Mistral Medium 3.5</a></li><li><a href="https://ec.europa.eu/commission/presscorner/detail/en/ip_26_1187" target="_blank" rel="noopener">EC four-part package</a></li><li><a href="https://digital-strategy.ec.europa.eu/en/funding/turning-strategy-action-commission-launches-frontier-ai-grand-challenge" target="_blank" rel="noopener">Frontier AI Grand Challenge</a></li><li><a href="https://digital-strategy.ec.europa.eu/en/news/commission-selects-europa-consortium-winner-frontier-ai-grand-challenge-project-build-european-open" target="_blank" rel="noopener">EUROPA consortium</a></li><li><a href="https://www.reuters.com/business/finance/portugal-launches-first-open-source-ai-model-joining-europes-sovereignty-push-2026-07-01/" target="_blank" rel="noopener">Portugal Amália</a></li><li><a href="https://bmds.bund.de/aktuelles/pressemitteilungen/detail/spark-api-modulare-ki-services-fuer-flexible-und-schnellere-verwaltungsprozesse" target="_blank" rel="noopener">Germany BMDS SPARK API</a></li><li><a href="https://www.pm.gc.ca/en/news/news-releases/2026/06/04/prime-minister-carney-launches-ai-all-canadas-new-national-artificial" target="_blank" rel="noopener">Canada “AI for All”</a></li><li><a href="https://cohere.com/blog/command-a-plus" target="_blank" rel="noopener">Cohere Command A+</a></li><li><a href="https://betakit.com/cohere-releases-its-most-powerful-ai-model-as-open-source/" target="_blank" rel="noopener">Nick Frosst quote</a></li><li><a href="https://cohere.com/blog/north-mini-code" target="_blank" rel="noopener">Cohere North Mini Code</a></li><li><a href="https://www.aicerts.ai/news/india-gpus-national-mission-hits-38000-accelerators/" target="_blank" rel="noopener">India 38,231 GPUs</a></li><li><a href="https://indiaai.gov.in/hub/indiaai-compute-capacity" target="_blank" rel="noopener">₹10,372 Cr outlay / 600 data labs</a></li><li><a href="https://m.economictimes.com/tech/technology/github-projects-57-5-million-developers-in-india-by-2030-overtaking-us/amp_articleshow/124905585.cms" target="_blank" rel="noopener">India +5M GitHub developers</a></li><li><a href="https://thunderbit.com/blog/deepseek-ai-statistics" target="_blank" rel="noopener">13.59% of DeepSeek MAU</a></li><li><a href="https://oecd.ai/en/dashboards/national" target="_blank" rel="noopener">OECD.AI Policy Observatory</a></li><li><a href="https://oxfordinsights.com/wp-content/uploads/2024/12/2024-Government-AI-Readiness-Index-2.pdf" target="_blank" rel="noopener">Oxford Insights Gov AI Readiness Index 2024</a></li><li><a href="https://blogs.microsoft.com/on-the-issues/2025/11/03/microsofts-15-2-billion-usd-investment-in-the-uae/" target="_blank" rel="noopener">G42 / $15.2B Microsoft partnership</a></li><li><a href="https://www.fortunebusinessinsights.com/south-korea-artificial-intelligence-market-114036" target="_blank" rel="noopener">South Korea $71.5B</a></li><li><a href="https://introl.com/blog/middle-east-uae-saudi-arabia-ai-data-center-boom-2025" target="_blank" rel="noopener">Saudi Humain $77B / 1.9GW</a></li></ul></div><div class="cite-group"><h3>Section 4 · The harness is the new frontier</h3><ul><li><a href="https://www.mhtechin.com/support/orchestration-frameworks-for-agentic-ai-langchain-autogen-crewai-the-complete-2026-guide/" target="_blank" rel="noopener">LangChain 126,000+ stars / 60% share</a></li><li><a href="https://www.pento.ai/blog/a-year-of-mcp-2025-review" target="_blank" rel="noopener">MCP servers/downloads (year in review)</a></li><li><a href="https://www.databricks.com/blog/introducing-omnigent-meta-harness-combine-control-and-share-your-agents" target="_blank" rel="noopener">Databricks Omnigent</a></li><li><a href="https://www.tbench.ai/leaderboard/terminal-bench/2.0" target="_blank" rel="noopener">Terminal-Bench 2.0</a></li><li><a href="https://www.tbench.ai/leaderboard/terminal-bench/2.1" target="_blank" rel="noopener">Terminal-Bench 2.1 / Codex CLI / Fable scores</a></li><li><a href="https://www.vals.ai/benchmarks/terminal-bench-2-1" target="_blank" rel="noopener">vals.ai Terminus-2 run</a></li><li><a href="https://venturebeat.com/technology/z-ais-open-weights-glm-5-2-beats-gpt-5-5-on-multiple-long-horizon-coding-benchmarks-for-1-6th-the-cost" target="_blank" rel="noopener">GLM 5.2</a></li><li><a href="https://www.anthropic.com/news/donating-the-model-context-protocol-and-establishing-of-the-agentic-ai-foundation" target="_blank" rel="noopener">MCP donation / 10,000+ servers / 97M downloads</a></li><li><a href="https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation" target="_blank" rel="noopener">Linux Foundation AAIF formation</a></li><li><a href="https://modelcontextprotocol.io/specification/2025-03-26/basic/authorization" target="_blank" rel="noopener">OAuth 2.1 with PKCE (2025-03-26 spec)</a></li><li><a href="https://www.digitalapplied.com/blog/mcp-adoption-statistics-2026-model-context-protocol" target="_blank" rel="noopener">A2A production / platinum members</a></li><li><a href="https://intuitionlabs.ai/articles/agentic-ai-foundation-open-standards" target="_blank" rel="noopener">~21% mature agent governance</a></li><li><a href="https://agentmarketcap.ai/blog/2026/04/10/agent-memory-vendor-landscape-2026-letta-zep-mem0-langmem" target="_blank" rel="noopener">Memory vendor landscape (Mem0/Letta/Zep/LangMem)</a></li><li><a href="https://modal.com/resources/best-code-execution-sandboxes-coding-agents" target="_blank" rel="noopener">Sandboxes (E2B/Daytona/Modal)</a></li><li><a href="https://www.firecrawl.dev/blog/best-llm-observability-tools" target="_blank" rel="noopener">Observability (Langfuse/Phoenix/LangSmith)</a></li><li><a href="https://www.marktechpost.com/2026/05/25/best-authentication-platforms-for-ai-agents-and-mcp-servers-in-2026/" target="_blank" rel="noopener">Auth platforms (WorkOS/Okta/Auth0/Stytch/Arcade)</a></li><li><a href="https://www.cnas.org/publications/commentary/response-to-ntia-request-for-comment-dual-use-foundation-artificial-intelligence-models-with-widely-available-model-weights" target="_blank" rel="noopener">Safety fine-tuning strip / NTIA response (CNAS)</a></li><li><a href="https://www.okta.com/blog/ai/ai-agent-authorization-gap/" target="_blank" rel="noopener">CVSS 9.3–9.4 authorization failures</a></li><li><a href="https://www.ntia.gov/other-publication/2024/fact-sheet-ntia-ai-report-calls-monitoring-not-mandating-restrictions-open-ai-models" target="_blank" rel="noopener">NTIA open-weights report (2024)</a></li><li><a href="https://www.digitalapplied.com/blog/long-context-retrieval-needle-in-haystack-2026" target="_blank" rel="noopener">Multi-needle 1M-token retrieval</a></li><li><a href="https://futureoflife.org/ai-safety-index-summer-2025/" target="_blank" rel="noopener">Future of Life AI Safety Index</a></li><li><a href="https://www.itpro.com/software/open-source/open-source-ai-performance-cost-savings-proprietary-models-linux-foundation" target="_blank" rel="noopener">Contractual assurances (Linux Foundation / ITPro)</a></li><li><a href="https://modelcontextprotocol.io/specification/2025-11-25" target="_blank" rel="noopener">MCP 2025-11-25 spec</a></li><li><a href="https://a2a-protocol.org/latest/specification/" target="_blank" rel="noopener">A2A signed Agent Cards</a></li><li><a href="https://www.coalitionforsecureai.org/" target="_blank" rel="noopener">CoSAI MCP threat model</a></li></ul></div><div class="cite-group"><h3>Section 5 · Opportunities</h3><ul><li><a href="https://openai.com/index/accelerating-the-next-phase-ai/" target="_blank" rel="noopener">“Hundreds” (OpenAI)</a></li><li><a href="https://www.anthropic.com/news/series-h" target="_blank" rel="noopener">“Billions” (Anthropic Series H)</a></li></ul></div><div class="cite-group"><h3>Volume 1.1 additions · September 2026</h3><ul><li>Artificial Analysis Intelligence Index v4.1.1 (1 Sept 2026 data); “Announcing Artificial Analysis Intelligence Index v4.2” (4 Sept 2026)</li><li>Epoch AI, Epoch Capabilities Index (CC-BY), 1 Sept 2026; “Open models lag state-of-the-art closed models by 4 months” (May 2026)</li><li>METR, “Time Horizon 1.1” (29 Jan 2026), eval-analysis-public data; METR Mythos update (8 May 2026)</li><li>OpenRouter Rankings and Market Share panels, Aug 1–31 2026, pulled 1 Sept 2026 (Datasets API, CC BY 4.0)</li><li>Moonshot AI, Kimi K3 model card, technical report and LICENSE (Hugging Face, github.com/MoonshotAI/Kimi-K3)</li><li>Thinking Machines Lab, “Inkling: Our Open-Weights Model” (15 Jul 2026); Inkling-Small model card (30 Jul 2026); Tinker launch post (1 Oct 2025)</li><li>DeepSeek API Docs, V4-Flash-0731 and V4-Pro-0813 release notes (31 Jul, 13 Aug 2026); pricing page (peak/off-peak effective 16 Aug); DeepSeek Harness v0.1 (MIT)</li><li>Meta AI blog, “Introducing Muse Glimmer” and huggingface.co/blog/muse-glimmer (10 Aug 2026)</li><li>vals.ai Terminal-Bench 2.1 (Terminus 2 harness); Terminal-Bench 4.0 (tbench.ai, 1–2 Sept 2026)</li><li>OckBench (arXiv 2511.05722); “When Does Combining Language Models Help” (arXiv 2606.27288); Together AI, “Kimi K3 vs Claude Fable 5 on DeepSWE” (Jul 2026)</li><li>Anthropic, “Statement on the US government directive to suspend access to Fable 5 and Mythos 5” (12 Jun 2026); “Our position on open-weights models” (27 Jul 2026); “Detecting and countering misuse of AI: September 2026” (10 Sept 2026)</li><li>CISA AA26-251A and NSA release (8 Sept 2026); MOFCOM statement (9 Sept 2026); Reuters, NBC (9 Sept 2026)</li><li>Bessent, Fox Business (21 Jul) and @SecScottBessent (22 Jul); @mkratsios47 (22 Jul); TechCrunch (22 Jul); Politico; Axios via Lawfare; Bloomberg (5 Aug); WSJ (4–5 Aug 2026)</li><li>english.www.gov.cn on the WAICO signing (17 Jul 2026); Xinhua on accessions; Xi keynote transcript (MFA); Xi statement, 18th BRICS Summit (MFA, 13 Sept 2026); Bloomberg, CNBC (13 Sept)</li><li>Regulation (EU) 2024/1689, Art. 25, 51, 53; Commission GPAI guidelines (Jul 2025); EuroHPC / EUROPA award; huggingface.co/amalia-llm</li><li>Cosine, “Building Lumen Sovereign” (8 Jun 2026); DSIT Sovereign AI programme; pm.gc.ca “Prime Minister Carney launches AI for All” (4 Jun 2026); Cohere press release (20 May 2026)</li><li>The Information (AT&amp;T, 20 Aug 2026; Uber, Apr 2026); WSJ CIO Journal (Andy Markus); The Verge, Notepad (14 May 2026); Thomson Reuters release (24 Aug) and “Why we built Thomson” (1 Sept 2026); CNBC (13 Aug 2026)</li><li>Databricks press release (13 Aug 2026); Bloomberg and FT on Mistral–Samsung; Anhui Korrun filing via Caixin (17 Jul) and Reuters; Together AI, Business Wire (1 Jul 2026); Prime Intellect Series A post; Zhipu and MiniMax HKEX filings</li><li>NVIDIA blog on the Hugging Face acquisition (3 Sept 2026); Stripe on OpenRouter (19 Aug 2026), ~$7.5B per NYT; Cohere–Aleph Alpha (24 Apr 2026)</li><li>AAIF blog, MCP Dev Summit NA readout (2–3 Apr 2026); MCP spec revision (28 Jul 2026); Glama / ChatForest registry census (Aug 2026); Synvestable (Mar 2026); Practical DevSecOps CVE aggregation</li><li>OpenAI Codex docs (17 Jun 2026); DeepSeek Codex integration docs (31 Jul); Qwen-MM-Plugins repo; codex-router registry; Mozilla Open Source Scorecard (Harness tab)</li><li>Okta, “AI Agent Security: The Authorization Gap”; CVE-2025-34072; CVE-2025-32711 (Aim Security); Noma Security (ForcedLeak); ServiceNow (BodySnatcher)</li><li>Hugging Face, “Security incident disclosure — July 2026” (16 Jul); OpenAI, “Hugging Face model evaluation security incident” (21 Jul 2026)</li><li>TrendForce Q1/Q2 2026 DRAM contract releases; Bloomberg (Jul 2026, DRAM spot); Gartner; Micron earnings call; Bloomberg Intelligence; IDC; SK Hynix CEO remarks (Jul 2026)</li><li>Spheron; Manus; StorageReview; RetrievalAttention; Epoch inference economics; Moonshot Mooncake paper; Anthropic pricing page; OpenRouter K3 provider page</li><li>Microsoft Build BRK231/BRK232 and Foundry blog; SkyRL tx (NovaSky / Anyscale); OpenTinker; MinT (arXiv); AI Singapore SEA-LION documentation and AISG pilot case study with Adaption (2026)</li><li>Future of Life Institute, “AI Safety Index — Summer 2026” (7 Jul 2026)</li><li>Mozilla / SlashData 2026 developer survey (MZCS1): n=1,410 / 1,411 / 1,494 / 954 cuts; Linux Foundation Research, “The Economic and Workforce Impacts of Open Source AI” (2025, Meta-commissioned); MIT NANDA, “The GenAI Divide” (Aug 2025)</li></ul></div></div>
   </div>
 </section>
 
 <footer>
   <div class="wrap footin">
-    <span>The State of Open Source AI &middot; v1.0.1 &middot; July 2026 &middot; Last updated July 27, 2026</span>
+    <span>The State of Open Source AI &middot; v1.1 &middot; September 2026 &middot; Data current to 1 September 2026 &middot; Last updated September 14, 2026</span>
     <span>A recurring assessment of the open model ecosystem</span>
   </div>
 </footer>
@@ -694,17 +840,17 @@
     <button class="modal-close" onclick="closeLetter()" aria-label="Close">&times;</button>
     <span class="letter-chip">The opening letter</span>
     <h3>Build with us.</h3>
-    <div class="byline">A letter from our CTO, Raffi Krikorian</div>
-    <p>The M&#257;ori language Te Reo has no commercial market to speak of, but a broadcaster in New Zealand's far north has been building speech models for it anyway &mdash; and all under a license that keeps the recordings with the communities that originally gave them. Half a world away, in a cellular dead zone in East Africa, farmers point a phone at a cassava leaf and get a diagnosis from a model small enough to live on the handset. Neither project needed permission. And neither could have been rented from a frontier model.</p>
-    <p>The largest companies on earth are now thinking this way. Stripe cut its inference costs 73 percent by hosting and serving 50 million daily calls on open weights. Microsoft is exploring routing its heaviest Copilot workload to Azure-hosted open-weight models &mdash; the world's largest software company is now routing around its own partner's meter.</p>
-    <p>All this capability arrived while people were still viewing the world through a 2023 lens. This month, on the Artificial Analysis Intelligence Index, the strongest closed model scored 61. The strongest open model? 57. The open model came in fourth overall, ahead of models from three of the biggest closed labs. According to Epoch, the distance is only roughly one release cycle behind. At the end of 2025, about a third of all tokens on OpenRouter were being routed to open-weight models; now the seven highest-volume models on the platform all ship open weights. Inference costs at GPT-4 quality have fallen fiftyfold in three years, and the steepest drops came each time open weights landed.</p>
-    <p>Governments have moved, too. France has committed &euro;109B to AI infrastructure. Portugal has shipped a fully open model for &euro;5.5M. And Canada has put $890M into a sovereign public supercomputer. All told, 47 countries now restrict foreign processing of critical workloads.</p>
-    <p>However, challenges still lie ahead. That's because open ships easily, but deploys hard. Only 53 percent of open adopters actually reach production, compared to 63 percent for closed. And instead of the gap closing as the company size goes up, it opens. That data says the gap is a tooling and trust problem. What's more, the digital commons is narrowing toward a single origin &mdash; and it's not California. Qwen has 942 million downloads to Llama's 476 million. Chinese models serve 46 percent of routed tokens against 35 percent from the US. In July, 29 countries founded WAICO in Shanghai, with no major Western democracy among them. A commons with one supplier stops being a commons.</p>
-    <p>We got a preview of what this future could be like on June 12, when an export order took down Anthropic's newest model for every user for 19 days. On that day, businesses around the world learned that the off switch belonged to someone else. When the same lever swung at open weights six weeks later, it found nothing to grip. You can revoke access, but you cannot un-release a file that's already on someone's machine.</p>
-    <p>In a surprising recent turn, corporate heavyweights are leaning in an encouragingly unexpected direction: On July 24, Mozilla signed an open letter alongside NVIDIA, Microsoft, Meta, IBM, Dell, Mistral, Hugging Face, the Linux Foundation, and Andreessen Horowitz that argued that open weights are too important to be ignored.</p>
-    <p>We have been here before. Mozilla exists because one company tried to own the front door to the web, and an open community made sure it never could. That was 25 years ago. The same play is running again.</p>
-    <p>This State of Open Source report is how we are making sense of it all. It's our assessment of where the open layer holds and where it gives. Tell us where you agree &mdash; or, more importantly, where you think we're wrong.</p>
-    <p>The builders are already building. A rented future has deeper pockets; an owned one has more hands &mdash; millions more. This story ends the same way every time it is told: The many, building in the open, outbuild the few behind walls. We bet on open the first time. Open won. Together, we can do it again.</p>
+    <div class="byline">A letter from our CTO, Raffi Krikorian &middot; written for Volume 1, July 2026</div>
+    <p>Right now, in New Zealand's far north, a M&#257;ori broadcaster trains speech models for te reo &mdash; a language too small for any market &mdash; on open tools, under a license that keeps the data with its people. At PwC, one of the world's biggest accounting firms, teams fine-tuned a small open model on the language of finance and run it today for hundreds of clients &mdash; on their own hardware, with no per-token meter running. In East Africa, farmers diagnose cassava disease with a free app whose model runs on the phone itself, offline, in fields the cloud has never reached. In Lausanne, researchers built an open medical model with the Red Cross, tuned to its humanitarian guidelines, with clinical trials being prepared at home and in Tanzania. In Switzerland, a public consortium trained a national model on public supercomputers and released all of it &mdash; weights, data, training code &mdash; free for any country to copy. They built it themselves. They didn't ask permission, they didn't rent it &mdash; they own it, theirs to run, change, and keep</p>
+    <p>They are not outliers. Open-source and open-weight AI have become one of the fastest-growing builder ecosystems in the history of software: on Hugging Face alone, 2.5 million public models, thirteen million users, a third of the Fortune 500 among them. And the market has voted. On OpenRouter, where developers route real production traffic, open-weight models grew from a sliver to roughly a third of usage by late 2025. Six months on, the platform moves 25 trillion tokens a week &mdash; five times more &mdash; and the single biggest source of that traffic is an open model. Nobody does that out of idealism. The models are good and the economics are better.</p>
+    <p>Technology's best-kept secret is publicly available for all to use. This spring, the best closed model scored 60 and the best open models 54. A year earlier, the leading open model scored 22. The frontier still leads on the hardest problems &mdash; and for the work most builders actually ship, where price, control, and deployability decide, the data does not say &ldquo;promising.&rdquo; It says &ldquo;ready.&rdquo; If you have been waiting for open AI to grow up, stop waiting.</p>
+    <p>Governments are moving too: the European Commission has proposed an &ldquo;open source first&rdquo; rule for how public institutions buy AI, and Canada has set a national target to take business adoption from 12 percent to 60. When communities, markets, and states reach for the same thing at once, that is not a movement but a direction &mdash; and the direction is abundance: more intelligence, in more hands, owned by more people, than any closed system could distribute.</p>
+    <p>But none of this is inevitable, and the other future on offer is seductive: a handful of validation machines reading the world to you &mdash; smooth, confident, sourced to nothing you can check &mdash; the bazaar of a billion arguing voices traded for one polished concierge that answers only to its owner. We got the preview this June, on a Friday afternoon, when one of the most advanced AI models in commercial use went dark everywhere because one government sent one letter. Every business renting it learned what renting means: the off switch was never theirs. But the exit showed itself in the same week, as open-weight models became the instant second source &mdash; because no order, from any capital, can un-download weights already running on your own hardware.</p>
+    <p>We have been here before. Mozilla exists because one company once tried to own the web's front door, and an open community made sure it never would. This is not a new fight; it is the sequel. Then the prize was the front door. Now it is the engine. We bet on open the first time. Open won. Together, we can do it again.</p>
+    <p>Our belief is simple: the path forward is competition and interoperability &mdash; many models, standard connections, and the freedom to leave. Open did not make the pie smaller and share it. It made the pie bigger and let more people own a slice.</p>
+    <p>So read what follows as a map, not a brochure: where open AI is winning &mdash; some numbers surprised even us &mdash; and where it is exposed. A case that hides its weak points is an advertisement.</p>
+    <p>The builders are already building. The motors are turning. A rented future has deeper pockets; an owned one has more hands &mdash; millions more &mdash; and this story ends the same way every time it is told: the many, building in the open, outbuild the few behind walls.</p>
+    <p>Build with us.</p>
   </div>
 </div>
 <script src="assets/app.js"></script>

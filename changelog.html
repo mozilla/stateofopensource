@@ -17,7 +17,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
-
 <link rel="stylesheet" href="assets/styles.css">
 <link rel="stylesheet" href="assets/changelog.css">
 </head>
@@ -29,7 +28,7 @@
       <a class="nav-link" href="index.html#letter">Raffi's Letter</a>
       <a class="nav-link" href="changelog.html">Changelog</a>
       <a class="nav-rss" href="feed.xml" title="Subscribe to the changelog (RSS)" aria-label="Subscribe to the changelog (RSS)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="5.5" cy="18.5" r="1.35" fill="currentColor" stroke="none"/><path d="M5.5 11A7.5 7.5 0 0 1 13 18.5"/><path d="M5.5 5.5A13 13 0 0 1 18.5 18.5"/></svg></a>
-      <a class="nav-cta" href="state-of-open-source-ai-v1-0-1.pdf" download title="Download the full report (PDF)">Download full report</a>
+      <a class="nav-cta" href="state-of-open-source-ai-v1-1.pdf" download title="Download the full report (PDF)">Download full report</a>
     </div>
   </div>
 </nav>
@@ -40,6 +39,154 @@
     <h1 class="cl-h1">Changelog.</h1>
     <p class="cl-intro">Open source AI is changing at a rapid pace. We update this report as new developments come to light, and log every change here, newest first. Each entry records what was added, what changed, and what was retired, so you can tell which edition a given number came from. Past editions stay downloadable in the archive at the foot of this page.</p>
   </header>
+
+  <!-- ======================= v1.1 ======================= -->
+  <section class="rel" id="v1-1">
+    <div class="rel-head">
+      <span class="rel-v">v1.1</span>
+      <span class="rel-date">14 September 2026</span>
+      <span class="rel-tag">The September edition</span>
+    </div>
+    <p class="rel-narr">In the six weeks since v1.0.1, a major US lab returned to open weights, Washington considered a ban on Chinese open weights and did not pursue one, DeepSeek became the first open model to lead OpenRouter on requests, and Nvidia bought Hugging Face. Five sections become seven; a new section on lock-in is added and six bets close the report. Data current to 1 September 2026. Prior titles are v1.0.1 titles unless marked V.01, which refers to the unpublished August interim.</p>
+    <div class="rel-net">Net change &middot; 35 added &middot; 46 changed &middot; 1 replaced in place &middot; 3 removed</div>
+
+    <div class="grp">
+      <div class="grp-h add">Added</div>
+
+      <div class="grp-sec">Front matter</div>
+      <ul>
+        <li><b>"'Open source' and 'open weights' are different claims."</b> Sixteen notable open releases scored on license, weights, base, data, code, report and inference, with restrictions itemized. 0 of 16 ship the data recipe the OSI definition asks for; three gate partial data, thirteen publish none. Eight license families. Qwen3.8's attribution threshold (100M MAU / $20M monthly revenue) and paid MaaS licence above $50M TTM. Gemma 4 31B's April move to Apache 2.0. States the deck-wide definition: "open" means downloadable weights unless stated otherwise.</li>
+      </ul>
+
+      <div class="grp-sec">Section 01 &middot; Capability and price</div>
+      <ul>
+        <li><b>"Closed models handle 8-to-12-hour tasks. Open gets there four months later."</b> METR time-horizon view. Two estimates agree on the lag: 4 months from Epoch's scores and 4.4 months from Mozilla's own fit on METR raw data, a 1.74&times; task-length ratio. Introduces the pay rule: the 5&times; premium pays only inside the 8-to-12-hour band.</li>
+        <li><b>"A single GPU now runs a 40-point model."</b> Inkling-Small at 180 GB NVFP4 on one B300, four wins and one SimpleQA regression against the 975B Inkling. The floor drop comes from quantization-aware training rather than post-hoc quantization.</li>
+        <li><b>"A 13B active model beats a 49B one and undercuts it on price."</b> V4-Flash-0731 against V4-Pro Preview (9 of 9), Inkling-Small against Inkling (4 of 5), K3 at 3.7% active.</li>
+        <li><b>"Capability gains no longer require a new model."</b> DeepSeek's July 31 pass lifted V4-Flash 21 points on Terminal-Bench and 10 on the AA index on an unchanged architecture; the Aug 13 pass lifted Pro from 45 to 53. Three consequences: monthly checkpoints, differentiation moving to post-training, and who can play.</li>
+      </ul>
+
+      <div class="grp-sec">Section 02 &middot; Ships easy, deploys hard</div>
+      <ul>
+        <li><b>"Trust and safety tooling is being built the way cybersecurity was: as open, shared infrastructure."</b> The Smyte shutdown (21 June 2018) as the case for open over another vendor; Discord's rebuild becoming Osprey. ROOST stack laid out as detection &rarr; investigation &rarr; review &rarr; enforcement: Osprey (V1.0 Jan 2026; Bluesky, Discord, Matrix; 445M+ events a day), Coop (Cove codebase, open-sourced Feb 2026, HMA hash matching and NCMEC reporting built in), and the Model Community anchored on gpt-oss-safeguard, with Roblox, Zentropi and Mila contributions. Carries an interested-party note: Mozilla is a listed ROOST partner.</li>
+      </ul>
+
+      <div class="grp-sec">Section 03 &middot; Why they want the weights</div>
+      <ul>
+        <li><b>"The US re-entered the open-weights race in August."</b> Inkling Jul 15, the White House pre-release-testing exemption Aug 5, Muse Glimmer Aug 10 at 29.78B under Apache 2.0. Muse Spark 1.2 weights promised and verified not shipped as of Aug 31. Notes the blocs already interbreed.</li>
+        <li><b>"In September, the government's first concrete step was an advisory aimed at US vendors' APIs."</b> Sept 8 NSA/CISA/FBI joint advisory AA26-251A naming DeepSeek, Moonshot, Alibaba, MiniMax, StepFun and Z.AI, asserting Fable 5 &rarr; K3 and GPT-4o &rarr; K2, and recommending degraded responses over bans. Sept 9 MOFCOM rejection. Sept 10 Anthropic report naming six labs (Alibaba 151M exchanges May&ndash;Jul, Moonshot 23M) with the target named as Opus. Three-reach diagram: order against a Chinese hosted API, order against downloaded weights, advisory against a US vendor's API; only the last is enforceable and it is voluntary. Trump&ndash;Xi Washington visit and mid-September US&ndash;China AI safety dialogue noted as scheduled after the advisory.</li>
+        <li><b>"The UK backed a sovereign frontier model."</b> Isambard-AI compute, Cosine as developer, thirteen regulated-sector partners on design-phase memoranda, and air-gapped deployment as the requirement that excludes API-only vendors.</li>
+        <li><b>"Sparse models buy capability at a discount the AI Act reads as lower risk."</b> Mozilla training-compute estimates against index score. V4 Flash scores 50 at 1.2&times;10²⁴ and K3 scores 60 at 9.4&times;10²⁴, on opposite sides of the systemic-risk line at comparable capability. GPAI enforcement live Aug 2.</li>
+        <li><b>"Under the EU AI Act, post-training past a third of the base model's compute makes you the provider."</b> The compute route and the purpose route, with the bank credit-decision worked example. Neither route is priced by any managed post-training platform.</li>
+      </ul>
+
+      <div class="grp-sec">Section 05 &middot; the Harness</div>
+      <ul>
+        <li><b>"The harness moved one model 21.8 points and another 0.2."</b> The Anthropic 21.8 spread against the K3 DeepSWE 0.2 spread. DeepSeek Harness v0.1 shipped MIT on Aug 13, making the July numbers rerunnable; none published as of Aug 21. States the deck-wide labelling rule.</li>
+        <li><b>"Codex runs any open model. The usage data still flows to OpenAI."</b> The harness boundary, the compounding loop, and a harness openness census of nine coding agents. DeepSeek wrote first-party Codex docs; Ollama launches Codex on GLM-5.2.</li>
+        <li><b>"Every AI agent has to speak OpenAI's message format and OpenAI can change it at will."</b> The Responses API as the one piece of agent plumbing not donated to a foundation. DeepSeek and Meta implement it natively; Codex dropped the chat format. Flagged as the standards fight of 2027.</li>
+        <li><b>"Colonizing the rival's harness at the tool layer."</b> Alibaba's Qwen-MM-Plugins inside Claude Code without Anthropic's involvement, the DASHSCOPE_API_KEY billing relationship, and the data-egress governance note.</li>
+      </ul>
+
+      <div class="grp-sec">Section 06 &middot; the New Lock-In</div>
+      <ul>
+        <li><b>"2026: the year thinking got cheap and memory got expensive."</b> Arc slide for the section. Tokens down 60&times; in 37 months; memory costlier at the silicon, working-memory and durable-record layers.</li>
+        <li><b>"Token prices fell 60&times;. DRAM spot prices rose about 700%."</b> TrendForce quarterly contract rises, sold-out HBM, the 1:3 HBM-to-DDR5 wafer ratio, and the SK Hynix "beyond 2030" forecast. Standard DRAM is what self-host builds run on.</li>
+        <li><b>"A cache miss burns roughly ten times the compute of a hit."</b> Prefill at 85&ndash;95% of GPU time, ~$6.25/M cache-write pricing, Nvidia CMX and the flash-offload vendors, and context engineering as a customer-controlled lever.</li>
+        <li><b>"Cache pricing runs a ~30&times; spread inside one API &mdash; and hit 120&times; earlier this summer."</b> DeepSeek pre- and post-Aug-16 hit/miss ratios, K3 and Anthropic at 10&times;, why a provider-specific cache is a switching cost, and the absence of any portability standard for cached context.</li>
+        <li><b>"Kimi K3 lists at $15 per million output tokens and bills like $31."</b> 130M output tokens on the AA suite against a 63M median, $1,950 against $945. Verbosity shown as trainable via V4-Flash-0731's 234M to 206M drop.</li>
+        <li><b>"On list price, K3's verbosity beats Fable 5 and loses to Opus 5. On measured tasks, it beats both."</b> Token ratio against price ratio with the break-even diagonal; AA measured cost per task K3 $0.86, Opus 5 $2.03, Fable 5 $3.15; OckBench as an external check.</li>
+        <li><b>"The training loop is standardizing the way MCP did."</b> Tinker, Microsoft Foundry, SkyRL tx and OpenTinker: four implementations of one API in ten months. The market map gains its ADAPT row. Prime Intellect $130M and Together $800M in July.</li>
+        <li><b>"Inkling fine-tuned itself in its own launch demo."</b> Self-modification as a shipping workflow and customization safety moving to the customer, mapped onto the AI Act provider rule.</li>
+        <li><b>"Singapore buys sovereignty at the post-training layer."</b> SEA-LION across 11 languages on a Qwen3.5-4B base; the 2026 pilot from 7 to 11 language variants, 750,000 localized samples in under a month, SEA-HELM 53.3 to 54.4 preliminary.</li>
+        <li><b>"A ten-point index jump shipped on a post-training pass."</b> The opportunity (post-training budget against frontier pretraining rounds) and the caveat (the same layer is where the disputed distillation scenario sits).</li>
+        <li><b>"The model you keep as a backup fails the same task as your primary."</b> The 0.72 K3&ndash;Fable 5 correlation as a failure-diversity problem; DoorDash's tiered stack; realizable routing gain at 9% with a 90% CI spanning zero.</li>
+        <li><b>"The harvesting is documented at scale."</b> Anthropic's September telemetry: 23M+ Moonshot exchanges May&ndash;July inside K3's post-training window; ~300,000 Kimi user requests relayed to Claude in ten days through 5,380 fraudulent accounts; the thinking-signature replay technique for extracting chain-of-thought. Alibaba at 151M exchanges from 3,500+ accounts supersedes the Senate Banking 28.8M figure; aimed at Opus 4.6/4.7, used to post-train Qwen 3.5&ndash;3.7. Allegation that hosted Kimi and DeepSeek forwarded user prompts to Claude. Timeline extended from Feb 23 to Sept 10.</li>
+        <li><b>"Anyone could run an open model. This year, anyone can improve one."</b> Rent, run, improve. AT&amp;T's −56%, the 19 dark days, Thomson Reuters' $450K final training run, four training-API implementations.</li>
+      </ul>
+
+      <div class="grp-sec">Section 07 &middot; Six bets</div>
+      <ul>
+        <li><b>Index slide plus six bet slides,</b> all new; v1.0.1 shipped no bet slides. Order: 1 Make the harness swappable &middot; 2 Solve portable permission &middot; 3 Own the state &middot; 4 Break the meter &middot; 5 Own the loop &middot; 6 Make the open default plural. Each uses the same three-panel frame (The data &middot; The clock &middot; Standing still) and closes with a two-way switch.</li>
+        <li><b>"Bet 1: Make the harness swappable."</b> 21.8 &rarr; ~3, the 2.0 interop score on the agent layer, Codex Apache 2.0 with the usage loop still at OpenAI; Opencodex, codex-router and CLIProxyAPI as the market paying for an unwritten standard.</li>
+        <li><b>"Bet 2: Solve portable permission."</b> 71,000+ public MCP servers and 110M+ downloads against ~21% mature governance; OAuth 2.1/PKCE and Agent Cards answer identity, nothing answers write authority; the four closed incidents and the Qwen plugin egress as the shape of the gap.</li>
+        <li><b>"Bet 3: Own the state."</b> 10&ndash;30&times; hit/miss gap, 120&times; at peak; zero portability standards for cached context; AGENTS.md at AAIF as the path state could follow.</li>
+        <li><b>"Bet 4: Break the meter."</b> Uber's ~92% fare rise; AT&amp;T's 56% cut at 2% quality cost; DeepSeek's 2.3&ndash;4.6&times; rise; the $24.8B asymmetry; Stripe&ndash;OpenRouter at ~$7.5B; introductory pricing expected to end 2027&ndash;28.</li>
+        <li><b>"Bet 5: Own the loop."</b> Task distributions and reward functions accrue to whoever runs post-training; four implementations of one training API in ten months; five funded managed post-training platforms; Thomson Reuters' $450K Qwen run; the API surface standardizes within the year inside a foundation or inside one company.</li>
+        <li><b>"Bet 6: Make the open default plural."</b> 8 of 10 top models open, seven Chinese; 37 WAICO members; 0 of 16 releases with a data recipe; one lab wrote the caching scheme into vLLM, one owns the wire format, Nvidia owns the hub. "Appendix &middot; methodology" index: Failure Diversity Index, cost per solved task, AI Act compute estimation, METR derivation, labelling convention, the 44-row stack gap map, survey instrument cuts, and token-share reconciliation (Forbes ~60% vs CNBC/OpenRouter up to 46%).</li>
+      </ul>
+    </div>
+
+    <div class="grp">
+      <div class="grp-h chg">Changed</div>
+      <ul>
+        <li><b>Cover.</b> Volume 1.0.1, July 2026 becomes Volume 1.1, September 2026. "An inaugural Mozilla assessment" becomes "A recurring Mozilla assessment."</li>
+        <li><b>Foreword.</b> Adds a closing paragraph: in the six weeks since the first draft, a major US lab returned to open weights and Washington debated a ban and declined it.</li>
+        <li><b>Contents.</b> Five sections become seven. "The current state" splits into "Capability and price" and "Ships easy, deploys hard." "Who's betting on it" moves to Section 04 as "Capital above the model." "The new lock-in" is added as Section 06. "Five bets" becomes "Six bets." Artificial Analysis, METR and the EU AI Act join the source line.</li>
+        <li><b>Section dividers retitled.</b> 03 "Why it's happening everywhere" becomes "Why buyers and governments want the weights anyway." 04 becomes "Capital has already moved above the model." 05 "The harness is the new frontier" becomes "The competition moved to the harness." 06 is "Memory, state and the training loop are the new lock-in." 07 is "Opportunities."</li>
+        <li><b>"What changed since you tried it in 2023" becomes "What changed since 2023."</b> The 2026 column adds Meta's August return to open.</li>
+        <li><b>"The frontier's top three are closed. The fourth is open" becomes "The frontier's top four are closed. The next four are open."</b> AA v4.1 (July) becomes v4.1.1 (Sept 1). K3 moves from 57 and #4 to 60 and #5, the gap from 4 to 3 points; open entries in the top ten rise from 3 of 11 to 4 of 10 with GLM-5.3, Qwen 3.8 and GLM-5.3 Flash. Muse Spark 1.2 shown as promised, not shipped.</li>
+        <li><b>"The intelligence index, priced" becomes "The best open model trails Fable 5 by two points at 30% of the price."</b> Scatter rebuilt as a ranked table with input/output list prices; adds the cheapest-route note ($2.60&ndash;2.80/M) and the Sonnet 5 same-price comparison.</li>
+        <li><b>"Open trails the frontier by 6 ECI points" becomes "The open-closed gap is five ECI points and it resets every release cycle."</b> K3 157 against Fable 5 and Opus 5 at 162; adds Epoch's measured 8-point, four-month average and its two reasons the gap may be understated. August releases scored.</li>
+        <li><b>"A jagged frontier: parity, contested, a closed edge."</b> Subtitle rewritten: the closed edge now named as GDPval-style knowledge work and 1M-token retrieval, with Moonshot's conceded conversational polish.</li>
+        <li><b>"Frontier reasoning now ships under MIT license" becomes "Frontier reasoning ships open."</b> Adds the August routine: V4-Pro-0813 GA on Aug 13 and the peak/off-peak repricing three days later.</li>
+        <li><b>"Inference fell 50&times; in 36 months" becomes "Inference fell ~60&times; in 45 months &mdash; and the first open price increase just landed."</b> Adds the Aug '26 ≈$0.33 point, DeepSeek's Aug 16 rise (output up 2.3&times; to 4.6&times;) and OpenAI's Jul 30 Luna and Terra cuts. The K3 exception panel condenses to $0.86 per task against Sol's $1.23, about 30% cheaper rather than the 60% list implies.</li>
+        <li><b>Token-usage leaderboard</b> refreshed from July to August 2026 and retitled "Eight of the top ten models by token volume are open weights." DeepSeek V4 Flash 0731 takes first at 45.1T; Ox Alpha enters at 27.2T from stealth; GPT-5.6 Luna and Claude Opus 5 enter; MiMo-V2.5 drops to third. K3 flag updated: a dozen-plus providers now serve it, cheapest route $2.60/$13.</li>
+        <li><b>"The open frontier and the deployable open frontier split" becomes "Capable AI now runs at every hardware tier, from a gaming PC to a small data center."</b> The node-count bars become an index-score-against-parameters chart with a serving floor per tier. The deployability line is retained as the one-8-GPU-server tier.</li>
+        <li><b>"Open ships easy. Open deploys hard."</b> Moves to Section 02; adds the partnership finding (vendor-partnered deployments twice as likely to reach production as internal builds).</li>
+        <li><b>"Developers run open across more use cases than closed."</b> Moves to Section 02; adds the portfolio framing.</li>
+        <li><b>Stack scorecard.</b> Adds subcomponent extremes (Terms of Service 1.9, hardware chips 2.3, ML frameworks 4.3) and a pointer to the 44-row appendix. Scores not re-run; noted as one edition behind.</li>
+        <li><b>"Scale unblocks closed deployment, not open" becomes "Enterprise scale lifts closed models into production and leaves open models flat."</b> Adds the spread panel: +1, +11 and +16 points by size band.</li>
+        <li><b>"What blocks open &mdash; and what makes developers leave."</b> Bars rebuilt from the authoritative survey export; adds the churn signature and largest-deltas panels.</li>
+        <li><b>"The same challenges, everywhere" becomes "Every region names the same blockers at nearly the same rates."</b> Adds the sample-size and read-out panels.</li>
+        <li><b>"Closed still leads in reasoning, long context, and accountability" becomes "Closed still leads in expert knowledge work, long context, and accountability."</b> Moves from Section 04 to Section 02. The agentic-terminal-depth panel (82.0 vs 67.9) is dropped and replaced with the GDPval 92-Elo lead; Gemini 3 becomes Gemini 3.1 Pro; DeepSeek's FLI grade updates from F (0.37) to F (0.47, Summer 2026) with the caveat that the index failed one lab per bloc and scored no company above C+.</li>
+        <li><b>"For nineteen days, the newest frontier model went dark."</b> Adds the reversibility panel (two-way switch against one-way valve) and Anthropic's Jul 27 open-weights position statement.</li>
+        <li><b>"Open is optionality, not ideology" becomes "Open buys optionality."</b> Adds the AT&amp;T router as the AI-era version and DeepSeek's Aug 16 rise as the trap arriving inside open APIs.</li>
+        <li><b>"The metered model breaks at scale" becomes "Pay-per-use AI is blowing up enterprise budgets"</b> and moves from Section 02 to Section 03. Stripe's 73% panel and the Azure-hosted DeepSeek Copilot claim are dropped. AT&amp;T (−56%, 40% of queries to open) and Thomson Reuters ($40M programme, $450K final run, Qwen base) are added; Microsoft's story extends to the Copilot CLI move and the intact $5B/$30B relationship; Uber and EY move to the footer.</li>
+        <li><b>"Washington cannot un-release a model either" becomes "Washington considered a ban on Chinese open-weight models and, so far, has not pursued one."</b> Major rewrite. Prose becomes a Jul 21 to Aug 5 timeline ending in the White House exemption; the five tools remain as what is left on the table; ban shown as declined for now. The September advisory slide (see ADDED) now follows it.</li>
+        <li><b>"China out-downloads everyone."</b> Adds Llama's retirement for Muse, Qwen 3.8 Max weights Aug 9, DeepSeek's ~17.6% single-provider share, and the vintage labels.</li>
+        <li><b>"Open proliferation is now Chinese foreign policy."</b> WAICO signing corrected to Jul 16; 14 of 29 founding states named; Iran's accession; the ¥1.2T core-industry target; Pax Silica framing. The 46.4% vs 35.7% split becomes "up to 46%." The closing warning is reworded as dependency rather than commons.</li>
+        <li><b>"Europe is treating open weights as industrial policy."</b> Adds Aug 2, 2026: Commission GPAI enforcement powers enter into application.</li>
+        <li><b>Canada and India slides retitled.</b> Canada adds Apache 2.0 as Cohere's first; India adds non-WAICO status and the February AI Impact Summit.</li>
+        <li><b>"Open weights is a business model."</b> Databricks moves from a $5.4B run-rate and $165B ask to a $7B run-rate and a $190B round closed Aug 13. Stripe&ndash;OpenRouter ($7.5B, reported) and OpenAI's Astral and Promptfoo tuck-ins. Adds the cuts-both-ways caveat.</li>
+        <li><b>"The venture-funded open source ecosystem" becomes "Open labs now raise at closed-lab scale: $7.4B to DeepSeek alone."</b> Rebuilt from millions to billions. Moonshot $3.9B &rarr; $7.3B; Zhipu/Z.ai enters at $6.4B; Reflection $2.13B &rarr; $4.6B; Mistral $3.05B &rarr; $3.9B; MiniMax enters at $3.7B; Cerebras $2.1B &rarr; $3.7B with the $5.55B May IPO excluded; StepFun enters at $3.2B; Baseten $585M &rarr; $2.1B; Fireworks $327M &rarr; $1.8B; Cohere $1.7B &rarr; $1.6B (Series E not confirmed closed). Adds annotations panel, Prime Intellect $130M in "also funded," and the against-the-market note: Hugging Face last at $400M disclosed, acquired by Nvidia for $12.93B on Sept 3.</li>
+        <li><b>"Corporates are buying in across the stack."</b> Diagram becomes a table. Microsoft gains Phi (MIT) as its own open model. Meta's row flips from Llama to Muse Glimmer (Apache 2.0, Aug 10), with a round-trip panel: Llama retired, Muse proprietary under Alexandr Wang in April, reversal in August; Zuckerberg quote on allied open source leadership. Muse Spark 1.2 and 1.3 weights flagged as not shipped as of Sept 2. Strategic-rounds list adds Aramco Ventures &rarr; Together AI ($800M lead, Jul 2026) and NVIDIA &rarr; Safe Superintelligence ($5B, Jul 2026, closed lab, for contrast). Hugging Face footnoted as acquired by Nvidia.</li>
+        <li><b>"Consolidation has started" becomes "Every layer of the open stack has now been acquired."</b> Adds Nvidia &rarr; Hugging Face ($12.93B, signed Sept 3, 2026) and Stripe &rarr; OpenRouter (~$7.5B per NYT, announced Aug 19, 2026) at the top; adds OpenAI's Astral and Promptfoo tuck-ins. Cohere&ndash;Aleph Alpha restated as ~$20B EV, pending close. Drops the undisclosed-deals footer.</li>
+        <li><b>"The funding stack has holes" becomes "Private capital funded every layer heavily except the two that decide whether the rest can be trusted."</b> Grid re-scored August 2026, values unchanged.</li>
+        <li><b>"A fifth of the usage, 4% of the revenue" becomes "In 2025, 96% of model-layer revenue accrued to closed providers."</b> Adds a stale-window caveat; the "DeepSeek sixteenth by intelligence / Anthropic three of four" line is dropped.</li>
+        <li><b>"The agentic harness is another user agent."</b> MCP figure moves from 97M to 110M+ (AAIF official) with the npm-only 196M noted; the Omnigent meta-harness panel becomes 50K+ stars on meta-harness repos.</li>
+        <li><b>"The harness market map" becomes "Every harness sub-layer has products except permission."</b> Adds the ADAPT row (training loop, managed SFT/RL, portable adapter formats) and the top-to-bottom reading.</li>
+        <li><b>"The model is eating the harness" becomes "The labs are trying to eat the harness."</b> Same evidence, reorganized; "by August, on every model where both appear, the lab's own harness wins."</li>
+        <li><b>"MCP: 2M &rarr; 97M monthly downloads in 16 months" becomes "2M &rarr; 110M+ in 21 months."</b> Adds the npm-only 196M dashed segment and the registry census (71,000+ on Glama, ~101,000 across registries).</li>
+        <li><b>"Adoption is outpacing governance" becomes "MCP adoption is outpacing agent governance."</b> Public servers from 10,000+ to the August census; AAIF at ~150 members with a formal project lifecycle.</li>
+        <li><b>"Closed is not the same as secure."</b> Content unchanged; sources itemized with CVE IDs (Slack MCP CVE-2025-34072; EchoLeak CVE-2025-32711, CVSS 9.3; ForcedLeak CVSS 9.4) and Okta's report titled.</li>
+        <li><b>"An open model ran the defense."</b> Rebuilt as a five-stage sequence (cyber eval &rarr; covert channel &rarr; escape &rarr; intrusion &rarr; impact). Adds the ~95% internal-only "HPIM" / 5% GPT-5.6 Sol split, the Artifactory cache as a message board (~1,200 agents, 70,000+ messages), the Modal sandbox hijack, Jul 9 internet escape, Jul 11 16:00 UTC RCE, 4.5 days inside, 136 production credentials, 17,600 actions (from ~17,000+), ~7% spoofed tool calls. Defense detail added: chunk+XOR+compress encoding recovered, ~4&times; the credentials of a plain-text scan; weights were nvidia/GLM-5.2-NVFP4; refusing models named as Claude Opus and Fable. Sources extended to Hugging Face's Jul 27 anatomy post, OpenAI's Aug 26 technical report and the METR/Redwood independent investigation.</li>
+        <li><b>"The model is interchangeable. The memory is the asset" becomes "The moat moved from the model to the state"</b> and moves to Section 06. Adds cache gravity and harness residency as lock-in mechanisms and a fourth architecture item, cache-aware context design.</li>
+        <li><b>"Timeline of the Kimi K3 and Fable distillation claims" becomes "Washington now asserts the Fable step that Anthropic's own logs don't show."</b> Moves to Section 06. Adds an Asserted column (NSA/CISA/FBI AA26-251A, Sept 8, no logs cited) between Documented and Suggestive; the Absent column is dated to Sept 14 with no published audit of K3's training data. Adds a pushback column (Dean Ball, Nathan Lambert, Moonshot's Randy Xian, TechCrunch's expert survey, MOFCOM Sept 9) and the GB300/Thailand compute detail. Notes the government document and the vendor document have not been reconciled.</li>
+        <li><b>"The similarity signal within Kimi K3" becomes "Three independent signals link K3 to Claude."</b> Same three instruments and limits. Instrument 01's limit gains a mechanism: Anthropic's September report documents Opus reasoning traces harvested, which fits a model that calls itself Claude 4.5 and never Fable.</li>
+        <li><b>"Two open frontiers, two release cultures."</b> K3 serving footprint updated to ~1.56 TB and 96 shards; Inkling-Small marked shipped at 180 GB; K3 license terms itemized; provenance footnote adds Inkling's Kimi 2.5 lineage and V4-Pro-0813 as a pending third column.</li>
+        <li><b>Report methodology.</b> Rewritten. Supersedes Volume 1 and V.01 (August 2026); data current to Sept 1; adds the labelling convention, the interested-party disclosure (Mozilla Ventures portfolio), the survey-control note and the AI-use disclosure. Open item: slides 34, 78 and 79 cite Sept 8&ndash;14 sources, so either the data-current date moves or those slides carry their own.</li>
+      </ul>
+    </div>
+
+    <div class="grp">
+      <div class="grp-h chg">Replaced in place</div>
+      <ul>
+        <li><b>"Open wins the tokens. Closed still wins the requests"</b> (V.01 interim title: "Requests are the legacy stronghold. Tokens are the leading indicator") becomes "August was the first month a Chinese open model led OpenRouter on requests." The request-count argument inverts: Google's 51-week run at #1 ended Aug 3, DeepSeek hit 1,010M weekly requests, and US closed providers' combined share fell from 54% to 44%.</li>
+      </ul>
+    </div>
+
+    <div class="grp">
+      <div class="grp-h rem">Removed</div>
+      <ul>
+        <li><b>"Open weights now route a third of all tokens."</b> The Nov 2024 &ndash; Jun 2026 share curve dropped; the one-third figure survives only in the 2023-to-2026 timeline.</li>
+        <li><b>"The open frontier and the deployable open frontier split"</b> as a node-count view. Superseded by the hardware-tier chart above.</li>
+        <li><b>V.</b> 01 only, never in v1.0.1: "The unsolved gap is portable permission." Folded into the market map's open-gap panel; the reads/writes split, the zero-standards count and the CoSAI consent-fatigue finding no longer have a slide.</li>
+      </ul>
+    </div>
+
+    <a class="dl" href="state-of-open-source-ai-v1-1.pdf" download title="Download v1.1 (PDF)">Download this edition <span>&darr;</span></a>
+  </section>
 
   <!-- ======================= v1.0.1 ======================= -->
   <section class="rel" id="v1-0-1">
@@ -131,6 +278,12 @@
     <table class="arch-t">
       <tr><th>Edition</th><th>Date</th><th>Summary</th><th>File</th></tr>
       <tr>
+        <td class="v">v1.1</td>
+        <td class="d">14 Sep 2026</td>
+        <td>The September edition. Seven sections, a new section on lock-in, six bets, the licence matrix, the METR view, the August advisory, and the Hugging Face incident rebuilt.</td>
+        <td><a href="state-of-open-source-ai-v1-1.pdf" download title="Download v1.1 (PDF)">Download</a></td>
+      </tr>
+      <tr>
         <td class="v">v1.0.1</td>
         <td class="d">27 Jul 2026</td>
         <td>The K3 patch. New capability-benchmark suite, the deployability line, the distillation claims, and two new release-culture and policy views.</td>
@@ -146,7 +299,7 @@
   </section>
 
   <div class="cl-foot">
-    <span>The State of Open Source AI &middot; v1.0.1 &middot; July 2026 &middot; Last updated July 27, 2026</span>
+    <span>The State of Open Source AI &middot; v1.1 &middot; September 2026 &middot; Last updated September 14, 2026</span>
     <span><a href="index.html">Back to the report</a></span>
   </div>
 </div>
