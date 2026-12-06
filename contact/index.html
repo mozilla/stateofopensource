@@ -14,8 +14,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Work with us — The State of Open Source AI</title>
-<meta name="description" content="Tell us where the State of Open Source AI report is wrong, show us what you are building, or help shape the next edition.">
-<meta name="robots" content="noindex">
+<meta name="description" content="Help decide what the State of Open Source AI report covers: share data, stories, challenges and questions.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
@@ -30,7 +29,7 @@
       <a class="nav-link" href="../index.html#letter">Raffi's Letter</a>
       <a class="nav-link" href="../changelog.html">Changelog</a>
       <a class="nav-rss" href="../feed.xml" title="Subscribe to the changelog (RSS)" aria-label="Subscribe to the changelog (RSS)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="5.5" cy="18.5" r="1.35" fill="currentColor" stroke="none"/><path d="M5.5 11A7.5 7.5 0 0 1 13 18.5"/><path d="M5.5 5.5A13 13 0 0 1 18.5 18.5"/></svg></a>
-      <a class="nav-cta" href="../index.html">Read the report</a>
+      <a class="nav-cta" href="../state-of-open-source-ai-v1-1.pdf" download title="Download the full report (PDF)">Download full report</a>
     </div>
   </div>
 </nav>
@@ -39,39 +38,86 @@
   <header class="ct-hero">
     <div class="ct-kicker">The State of Open Source AI &middot; Work with us</div>
     <h1 class="ct-h1">We want to<br>work with <span class="gtxt">you</span><span class="dot">.</span></h1>
-    <p class="ct-lede">The report is a map of where open AI is winning and where it is exposed. Maps get better when the people on the ground correct them. If you build, fund, deploy or study open AI, this is the door.</p>
+    <p class="ct-lede">Help us decide what the report should cover. Tell us what would be most helpful, what we've missed, and whether you're working on something that should be included.</p>
   </header>
 
-  <section class="ct-ways" aria-label="Three ways to work with us">
-    <div class="ct-way">
-      <span class="ct-chip a">01 &middot; Challenge</span>
-      <h2>Tell us where we're wrong.</h2>
-      <p>A stale number, a claim that does not hold, a region or a project we missed. Every correction is logged in the changelog, in public.</p>
-    </div>
-    <div class="ct-way">
-      <span class="ct-chip b">02 &middot; Show</span>
-      <h2>Show us what you're building.</h2>
-      <p>Open models, harnesses, datasets, deployments. The next edition needs evidence from the field, and yours may be the missing view.</p>
-    </div>
-    <div class="ct-way">
-      <span class="ct-chip c">03 &middot; Collaborate</span>
-      <h2>Build the next edition with us.</h2>
-      <p>Share data, co-author a view, or bring the report to your community. Open source AI will not be mapped by one organisation.</p>
-    </div>
-  </section>
+  <div class="ct-col">
+    <section class="ct-sec" aria-labelledby="ct-hear">
+      <h2 class="ct-h2" id="ct-hear">We want to hear about</h2>
+      <ul class="ct-topics">
+        <li>Data you want to share</li>
+        <li>Stories of open source at work</li>
+        <li>Findings you want to challenge</li>
+        <li>Things you want us to include</li>
+        <li>Questions you want answered</li>
+      </ul>
+    </section>
 
-  <section class="ct-reach">
-    <div class="ct-reach-txt">
-      <h2 class="ct-reach-h">A proper way to submit ideas opens here soon.</h2>
-      <p class="ct-reach-p">Until then, one address reaches the whole team.</p>
-    </div>
-    <a class="ct-btn" href="mailto:opensource@mozilla.org?subject=State%20of%20Open%20Source%20AI">opensource@mozilla.org <span class="arrow">&rarr;</span></a>
-  </section>
+    <section class="ct-sec" id="form" aria-labelledby="ct-touch">
+      <h2 class="ct-h2" id="ct-touch">Get in touch</h2>
+
+      <form class="ct-form" id="ct-form" action="https://docs.google.com/forms/d/e/1FAIpQLSfu9uHUtKKYe86jCU_pLGm5LUTaRffBmVZJHRDmy1TnNURpaw/formResponse" method="post">
+        <div class="ct-pair">
+          <div class="ct-field">
+            <label class="ct-label" for="f-name">Name</label>
+            <input class="ct-input" id="f-name" name="entry.2081311759" type="text" autocomplete="name" required>
+          </div>
+          <div class="ct-field">
+            <label class="ct-label" for="f-email">Email</label>
+            <input class="ct-input" id="f-email" name="entry.1617348706" type="email" autocomplete="email" required>
+          </div>
+        </div>
+
+        <div class="ct-field">
+          <label class="ct-label" for="f-org">Organization (optional)</label>
+          <input class="ct-input" id="f-org" name="entry.947288179" type="text" autocomplete="organization">
+        </div>
+
+        <fieldset class="ct-group" id="f-sharing" aria-describedby="f-sharing-err">
+          <legend class="ct-legend">What are you sharing?</legend>
+          <div class="ct-pills">
+          <label class="ct-pill"><input type="checkbox" name="entry.561828219" value="Data"><span>Data</span></label>
+          <label class="ct-pill"><input type="checkbox" name="entry.561828219" value="A story"><span>A story</span></label>
+          <label class="ct-pill"><input type="checkbox" name="entry.561828219" value="A challenge"><span>A challenge</span></label>
+          <label class="ct-pill"><input type="checkbox" name="entry.561828219" value="Something to include"><span>Something to include</span></label>
+          <label class="ct-pill"><input type="checkbox" name="entry.561828219" value="A question"><span>A question</span></label>
+          <label class="ct-pill"><input type="checkbox" name="entry.561828219" value="My own work"><span>My own work</span></label>
+          </div>
+          <p class="ct-err" id="f-sharing-err" hidden>Pick at least one.</p>
+        </fieldset>
+
+        <div class="ct-field">
+          <label class="ct-label" for="f-msg">Message</label>
+          <textarea class="ct-input" id="f-msg" name="entry.1594697478" rows="6" required></textarea>
+        </div>
+
+        <div class="ct-field">
+          <label class="ct-label" for="f-link">Link (optional)</label>
+          <input class="ct-input" id="f-link" name="entry.2089168011" type="url" placeholder="https://">
+        </div>
+
+        <label class="ct-check"><input type="checkbox" name="entry.1366991210" value="You can credit me by name if this is used"><span>You can credit me by name if this is used</span></label>
+
+        <div class="ct-actions">
+          <button class="ct-btn" type="submit" id="f-send">Send <span class="arrow">&rarr;</span></button>
+          <p class="ct-status" id="f-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+
+      <div class="ct-thanks" id="ct-thanks" hidden>
+        <p tabindex="-1">Thank you. We read every submission and will follow up if we'd like to learn more.</p>
+        <button class="ct-btn alt" type="button" id="f-again">Send another</button>
+      </div>
+
+      <p class="ct-alt">Prefer email? <a href="mailto:opensource@mozilla.org?subject=State%20of%20Open%20Source%20AI">opensource@mozilla.org</a></p>
+    </section>
+  </div>
 
   <div class="ct-foot">
     <span>The State of Open Source AI &middot; A recurring assessment of the open model ecosystem</span>
     <span><a href="../index.html">Read the report</a></span>
   </div>
 </main>
+<script src="../assets/contact.js"></script>
 </body>
 </html>
